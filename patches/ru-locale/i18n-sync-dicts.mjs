@@ -48,7 +48,11 @@ function sync(target, source, label) {
 
   const skipped = [];
   const imports = [];
-  for (const m of src.matchAll(/^import \{ (\w+) \} from '\.\/([\w.-]+)';$/gm)) {
+  // Апстрим иногда пишет два импорта в одной строке
+  // (v2.8.1: `import { updateDialogCanaryI18n } ...; import { updateIdleI18n } ...;`).
+  // Старый regex с `^...$` и флагом m видел только первый, второй модуль терялся
+  // вместе со спредом, и в ru.ts не хватало всех его ключей (TS2740).
+  for (const m of src.matchAll(/import \{ (\w+) \} from '\.\/([\w.-]+)';/g)) {
     const [, name, mod] = m;
     const spec = mod === 'en.settings' ? './ru.settings' : `./${mod}`;
     // В импорте апстрим пишет './linear-panel.i18n' — уже с расширением,
@@ -66,13 +70,18 @@ function sync(target, source, label) {
     // и с v2.5 `...x['en'],` (diff-find). Bracket-форма поначалу не
     // матчилась — спред diffFind терялся, у ru.ts не хватало ключей, и tsc
     // падал на Record<I18nKey, string>. Матчим все три.
-    const m = line.match(/^(\s*)\.\.\.(\w+?)(?:\['en'\])?(?:\.en)?,\s*$/);
-    if (!m) continue;
-    const [, indent, name] = m;
-    if (name === 'settingsDict') {
-      spreads.push({ indent, text: '...settingsDict,' });
-    } else if (imports.some((line) => line.includes(` ${name} }`))) {
-      spreads.push({ indent, text: `...${name}.ru,` });
+    //
+    // Несколько спредов в одной строке — тоже реальность v2.8.1
+    // (`...updateDialogCanaryI18n.en, ...updateIdleI18n.en,`). Ищем все
+    // совпадения в строке, а не только одно в начале.
+    const indent = (line.match(/^\s*/) || [''])[0];
+    for (const m of line.matchAll(/(?:^|[ \t])\.\.\.(\w+?)(?:\['en'\])?(?:\.en)?\s*,/g)) {
+      const name = m[1];
+      if (name === 'settingsDict') {
+        spreads.push({ indent, text: '...settingsDict,' });
+      } else if (imports.some((line) => line.includes(` ${name} }`))) {
+        spreads.push({ indent, text: `...${name}.ru,` });
+      }
     }
   }
   if (!spreads.length) {

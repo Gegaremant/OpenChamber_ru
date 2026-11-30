@@ -281,7 +281,7 @@ add_russian_label() {
 # Подпись переводим на язык локали. Для нового языка, которого здесь ещё нет,
 # подставляем эндоним 'Russian' и печатаем предупреждение: ключ на месте,
 # сборка не падает, но перевод подписи стоит дописать.
-RU_LABELS='en:Russian de:Russisch es:Ruso fr:Russe nl:Russisch ja:ロシア語 ko:러시아어 pl:Rosyjski pt-BR:Russo tr:Rusça uk:Російська zh-CN:俄语 zh-TW:俄語'
+RU_LABELS='en:Russian de:Russisch es:Ruso fr:Russe nl:Russisch ja:ロシア語 ko:러시아어 pl:Rosyjski pt-BR:Russo tr:Rusça uk:Російська ar:الروسية he:רוסית zh-CN:俄语 zh-TW:俄語'
 
 ru_label_for() {
     local code="$1" entry

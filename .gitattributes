@@ -1,0 +1,13 @@
+# Патчер русской локали разбирает донорские *.i18n.ts построчно и ожидает LF.
+# На Windows core.autocrlf=true превращал их в CRLF, и regex `^\s*ru: \{`
+# переставал находить закрывающую скобку `},\n` — сборка падала локально,
+# хотя на Linux-раннере всё проходило. Держим текстовые файлы в LF везде.
+* text=auto
+*.sh text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

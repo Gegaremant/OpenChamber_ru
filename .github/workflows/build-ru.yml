@@ -73,7 +73,10 @@ jobs:
     needs: check-upstream
     if: needs.check-upstream.outputs.should_build == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Автоперевод v2.8.1 занял ~77 минут (несколько раундов по моделям), а
+    # смоук-тест с tsc — ещё 7. При лимите 90 минут джоба оказывалась на
+    # грани таймаута и могла оборвать патчер. Даём запас на полный прогон.
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:

@@ -240,9 +240,15 @@ function findTargetObject(text, pos) {
   const isSatisfies = /\bsatisfies\s*$/.test(before);
   const isAnnotation = /:\s*$/.test(before);
 
+  // Окно поиска объявления должно покрывать весь литерал. Сгенерированный
+  // v2.8.1 `share-document/messages.generated.ts` — один объект на ~560 строк,
+  // и старых 4000 символов не хватало: `= {` оставался за окном, ru не
+  // добавлялся, tsc падал на TS2741/TS7053.
+  const SEARCH_WINDOW = 2_000_000;
+
   if (isSatisfies) {
     // Объект заканчивается перед `satisfies`: ищем его присваивание назад.
-    const windowStart = Math.max(0, pos - 4000);
+    const windowStart = Math.max(0, pos - SEARCH_WINDOW);
     const region = text.slice(windowStart, pos);
     const re = /=\s*\{/g;
     let m;
@@ -257,7 +263,7 @@ function findTargetObject(text, pos) {
 
   if (isAnnotation) {
     // После типа идёт `= {`. `=>` не подходит: regex требует именно `=\s*{`.
-    const windowEnd = Math.min(text.length, pos + 4000);
+    const windowEnd = Math.min(text.length, pos + SEARCH_WINDOW);
     const region = text.slice(pos, windowEnd);
     const m = /=\s*\{/.exec(region);
     if (!m) return null;
@@ -284,7 +290,12 @@ function patchFile(file) {
       const obj = findTargetObject(text, m.index);
       if (!obj) continue;
       const entries = parseEntries(text, obj.open, obj.close);
-      if (entries.some((e) => e.key === 'ru')) continue;
+      // parseEntries может не разобрать только что вставленный огромный блок
+      // (например, сгенерированный словарь share-document), поэтому ключ ru
+      // дополнительно проверяем по сырому тексту объекта. Иначе один прогон
+      // добавлял две-три копии ru подряд.
+      const rawHasRu = /^[ \t]*(?:"ru"|'ru'|ru)\s*:/m.test(text.slice(obj.open, obj.close));
+      if (rawHasRu || entries.some((e) => e.key === 'ru')) continue;
       target = { obj, entries, isExcludeEn: Boolean(m[1]) };
       break;
     }
@@ -308,8 +319,22 @@ function patchFile(file) {
       const insert = `${entries.length ? ', ' : ' '}ru: ${value}`;
       text = text.slice(0, obj.close) + insert + text.slice(obj.close);
     } else {
+      // Последняя запись часто написана без завершающей запятой (генератор
+      // share-document). Перед вставкой ru её нужно закрыть запятой, иначе
+      // получается `} ru: { ... }` и tsc падает на TS1005.
+      let insertAt = closeLineStart;
+      const head = text.slice(0, closeLineStart).replace(/[ \t\r\n]+$/, '');
+      if (head && !/[,\[{]$/.test(head.slice(-1))) {
+        insertAt = head.length;
+        text = text.slice(0, insertAt) + ',' + text.slice(insertAt);
+        insertAt += 1;
+        // Переносим вставку на следующую строку, чтобы не склеивать
+        // `},  ru: {` в одну строку.
+        if (text[insertAt] === '\r') insertAt += 1;
+        if (text[insertAt] === '\n') insertAt += 1;
+      }
       const insert = `${indent}ru: ${value},\n`;
-      text = text.slice(0, closeLineStart) + insert + text.slice(closeLineStart);
+      text = text.slice(0, insertAt) + insert + text.slice(insertAt);
     }
     changed = true;
     console.log(`  ✓ ${path.relative(root, file)}: добавлен ru (${value.slice(0, 60)})`);
