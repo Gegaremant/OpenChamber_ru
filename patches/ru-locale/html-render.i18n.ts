@@ -19,5 +19,7 @@ export const htmlRenderI18n = {
     'chat.htmlRender.notDrawn': 'Sent back to the agent to fix',
     'chat.htmlRender.decline': 'Decline',
     'chat.htmlRender.declined': 'Declined',
+    'chat.htmlRender.pageNotDrawn': 'This page could not be drawn.',
+    'chat.htmlRender.undelivered': 'not delivered to the agent yet',
   },
 };

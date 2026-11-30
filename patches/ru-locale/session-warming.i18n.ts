@@ -47,5 +47,6 @@ export const sessionWarmingI18n = {
     'chat.workStatus.warming.remaining': 'Останется тёплой ещё {time}',
     'chat.workStatus.warming.waiting': 'Прогреется после завершения ответа',
     'chat.workStatus.warming.expired': 'Час истёк. Прогрев возобновится после следующего ответа.',
+    'settings.openchamber.defaults.sessionWarming.searchDescription': 'Keeps a session\'s cached context alive while it sits idle, so the next message is faster and costs less. Each request sends the entire session context to the model and may cost money or count against your subscription quota.',
   },
 } as const;

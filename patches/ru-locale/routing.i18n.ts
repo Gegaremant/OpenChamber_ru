@@ -135,5 +135,12 @@ export const routingI18n = {
     'settings.classification.test.http': '{provider} ответил с кодом HTTP {status}.',
     'settings.classification.test.failed': 'Проверка не смогла выполниться: {error}',
     'settings.classification.source.zenPromo.unavailable': 'Временно недоступно. А пока добавьте API-ключ OpenCode Zen.',
+    'settings.classification.model.title': 'Decision model',
+    'settings.classification.model.info': 'The model OpenChamber asks quick questions about your prompts and the agent\'s actions: TypeSafe\'s Jev through the route you pick, or Google\'s Decision 1.',
+    'settings.classification.source.gemini.name': 'Google Gemini',
+    'settings.classification.source.gemini.description': 'Google\'s Decision 1 model, not Jev, with the key below or the Google key from OpenCode or GOOGLE_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY / GEMINI_API_KEY, billed to your Google account. On Google\'s free tier, Google may use the requests to improve its products.',
+    'settings.classification.source.gemini.missing': 'No Gemini key here, in OpenCode or in GOOGLE_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY / GEMINI_API_KEY. Paste one below to use it.',
+    'settings.classification.gemini.key.label': 'Gemini API key',
+    'settings.classification.gemini.key.info': 'For Jev only. Stored on the OpenChamber server in its own file and never sent to the browser. It wins over the Google key in OpenCode, which would also open every Gemini chat model there. Saving a key switches Jev to it.',
   },
 } as const;

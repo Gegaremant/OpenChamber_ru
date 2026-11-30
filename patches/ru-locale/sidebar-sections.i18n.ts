@@ -89,5 +89,10 @@ export const sidebarSectionsI18n = {
     'sessions.sidebar.sections.category.folders': 'Folder',
     'sessions.sidebar.sections.customize': 'Customize sections',
     'sessions.sidebar.activity.pagesTitle': 'Pages',
+    'sessions.sidebar.sections.alsoInWorkShort': 'Also in work',
+    'sessions.sidebar.sections.alsoInWork': 'Let pinned sessions and worktrees be in work',
+    'sessions.sidebar.sections.choosePages': 'Choose pages',
+    'sessions.sidebar.sections.template.recent': 'Recent',
+    'sessions.sidebar.sections.batchSize': 'Sessions before "Show more"',
   },
 };

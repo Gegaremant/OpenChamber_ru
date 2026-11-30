@@ -59,5 +59,7 @@ export const extensionPowersI18n = {
     'chat.guestLink.open': 'Open {identifier} in {name}',
     'chat.guestLink.attach': 'Attach {identifier} from {name}',
     'chat.guestLink.noProject': 'Open a project to see this in {name}.',
+    'chat.guestLink.miniChat': '{name} opens in the main window. Open this link there.',
+    'chat.guestLink.otherProject': '{name} is not on for this project.',
   },
 };

@@ -31,5 +31,7 @@ export const sessionMenuHintsI18n = {
     'sessions.sidebar.session.menu.openInSidePanelTarget': 'Side panel',
     'sessions.sidebar.session.menu.openInMiniChatTarget': 'Mini Chat window',
     'sessions.sidebar.session.menu.openInRunOverviewTarget': 'Run overview',
+    'sessions.sidebar.session.menuHint.trackPinned': 'Pinned sessions stay out of In work. To change that, turn on “Also in work” on Pinned in Customize sections.',
+    'sessions.sidebar.session.menuHint.trackPinnedTouch': 'Turn on “Pinned can be in work” in the display menu.',
   },
 };

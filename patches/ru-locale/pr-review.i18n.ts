@@ -35,5 +35,7 @@ export const prReviewI18n = {
     'review.toast.discardFailed': 'Could not discard the review of {reference}',
     'review.board.draft.one': 'Draft · {count} comment',
     'review.board.draft.other': 'Draft · {count} comments',
+    'review.card.outdated': 'Outdated',
+    'review.threadsUnavailable': 'Threads are unavailable; what you see may be missing them.',
   },
 };

@@ -27,5 +27,10 @@ export const sessionNoticesI18n = {
     'chat.sessionNotice.pullRequest.behind': 'Behind the base branch',
     'chat.sessionNotice.pullRequest.activity': 'New comment or review',
     'chat.sessionNotice.pullRequest.activityNames': 'New comment or review from {names}',
+    'chat.sessionNotice.pullRequest.queueRemoved': 'Removed from the merge queue',
+    'chat.sessionNotice.pullRequest.queueRemovedWithReason': 'Removed from the merge queue: {reason}',
+    'chat.sessionNotice.pageAnswer.answered': 'Answer to {title}: {summary}',
+    'chat.sessionNotice.pageAnswer.declined': 'You declined {title}',
+    'chat.sessionNotice.pageAnswer.notDrawn': 'Could not draw {title}',
   },
 } as const;

@@ -30,5 +30,6 @@ export const sidebarWorkI18n = {
     'sessions.sidebar.bulkActions.markedDonePlural': 'Marked {count} sessions done',
     'sessions.sidebar.bulkActions.failedMarkDoneSingle': 'Couldn\'t mark {count} session done',
     'sessions.sidebar.bulkActions.failedMarkDonePlural': 'Couldn\'t mark {count} sessions done',
+    'sessions.sidebar.header.displayMode.pinnedInWork': 'Pinned can be in work',
   },
 };

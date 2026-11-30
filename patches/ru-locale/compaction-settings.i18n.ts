@@ -1,14 +1,14 @@
 /** Русский блок для compaction-settings.i18n.ts — вставляется в свежий файл апстрима. */
 export const compactionSettingsI18n = {
   ru: {
-    'settings.openchamber.defaults.compaction.title': 'Compaction',
-    'settings.openchamber.defaults.compaction.auto': 'Compact automatically',
-    'settings.openchamber.defaults.compaction.autoInfo': 'OpenCode summarizes a session on its own as it nears the model\'s context limit, and once more when a provider rejects a request as too long. When off, only /compact compacts, and a session that reaches the limit stops with an error.',
-    'settings.openchamber.defaults.compaction.projectNote': 'Applies to every project. A project whose own OpenCode config sets these keeps its own values.',
-    'settings.openchamber.defaults.compaction.buffer': 'Room before the limit',
-    'settings.openchamber.defaults.compaction.bufferInfo': 'The share of the model\'s context window kept free. Compaction starts once the rest fills up, so 20% compacts at 80% full. By default OpenCode keeps 15% free, at least 16K.',
-    'settings.openchamber.defaults.compaction.bufferDefault': 'Default (15%)',
-    'settings.openchamber.defaults.compaction.keep': 'Recent context kept',
+    'settings.openchamber.defaults.compaction.title': 'Компактизация',
+    'settings.openchamber.defaults.compaction.auto': 'Компактизировать автоматически',
+    'settings.openchamber.defaults.compaction.autoInfo': 'OpenCode сам подводит итог сессии по мере приближения к лимиту контекста модели, и ещё раз — когда провайдер отклоняет запрос как слишком длинный. При выключении только /compact выполняет компактизацию, а сессия, достигшая лимита, останавливается с ошибкой.',
+    'settings.openchamber.defaults.compaction.projectNote': 'Применяется ко всем проектам. Проект, у которого в собственной конфигурации OpenCode заданы эти значения, сохраняет свои настройки.',
+    'settings.openchamber.defaults.compaction.buffer': 'Запас перед лимитом',
+    'settings.openchamber.defaults.compaction.bufferInfo': 'Доля окна контекста модели, которая остаётся свободной. Компактизация начинается, когда заполняется остальное, поэтому 20% означает компактизацию при заполнении 80%. По умолчанию OpenCode оставляет 15% свободными, минимум 16К.',
+    'settings.openchamber.defaults.compaction.bufferDefault': 'По умолчанию (15%)',
+    'settings.openchamber.defaults.compaction.keep': 'Сохраняемый недавний контекст',
     'settings.openchamber.defaults.compaction.keepInfo': 'How much of the latest conversation stays word for word beside the summary after compaction. More keeps exact recent details but leaves less room for new work.',
     'settings.openchamber.defaults.compaction.keepDefault': 'Default ({count})',
     'settings.openchamber.defaults.compaction.tokens': '{count} tokens',

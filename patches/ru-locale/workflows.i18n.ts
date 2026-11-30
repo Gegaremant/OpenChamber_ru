@@ -77,5 +77,7 @@ export const workflowsI18n = {
     'sessions.sidebar.session.status.workflowRunning': 'Workflow running',
     'chat.workStatus.workflow.openRun': 'Open {name} in the Workflows panel',
     'chat.workflow.turnedOff': 'Workflows are turned off. Turn on the workflow tool in Settings → General → OpenChamber Tools.',
+    'settings.openchamber.tools.workflowAutoApprove.label': 'Start runs without my approval',
+    'settings.openchamber.tools.workflowAutoApprove.info': 'No: a run the agent proposes waits until you approve it in the chat. For leads: runs a lead proposes start right away, every other session still asks. Always: every run starts right away. You can still stop a run from its card.',
   },
 };

@@ -19,5 +19,6 @@ export const uiBlocksI18n = {
     'chat.uiBlock.chart.average': 'Average',
     'chat.uiBlock.chart.total': 'Total',
     'chat.uiBlock.partial': 'Part of this block could not be drawn.',
+    'chat.uiBlock.strayQuote': 'A quote may end a string early or be missing: put a backslash before a quote inside a string, as in \\"',
   },
 };

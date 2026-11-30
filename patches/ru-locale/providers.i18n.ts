@@ -81,5 +81,11 @@ export const providersI18n = {
     'settings.providers.card.status.noModels': 'No models',
     'settings.providers.page.models.none': 'OpenCode lists no models for this provider.',
     'settings.openchamber.defaults.field.modelUnavailable': 'This model isn\'t available anymore, so new sessions use another model.',
+    'settings.providers.card.billing.payPerUse': 'Pay per use',
+    'settings.providers.card.billing.subscription': 'Subscription',
+    'settings.openchamber.defaults.chatsTitle': 'Chats',
+    'settings.openchamber.defaults.chatsInfo': 'New chats outside a project start with these settings, including chats an agent or a scheduled task opens. An empty field uses the New sessions default.',
+    'settings.openchamber.defaults.field.chatsModelUnavailableUsesGlobal': 'This model isn\'t available anymore, so new chats use the New sessions model.',
+    'settings.openchamber.defaults.field.chatsModelUnavailable': 'This model isn\'t available anymore, so new chats use another model.',
   },
 } as const;
