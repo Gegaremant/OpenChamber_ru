@@ -387,6 +387,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.create-release.outputs.version }}
+          draft: true
           files: |
             build-source/packages/electron/dist/OpenChamber_ru-*-linux-x86_64.AppImage
             build-source/packages/electron/dist/latest-linux.yml
@@ -508,6 +509,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.create-release.outputs.version }}
+          draft: true
           files: |
             build-source/packages/electron/dist/OpenChamber_ru-*-win-x64.exe
             build-source/packages/electron/dist/OpenChamber_ru-*-win-x64.exe.blockmap
@@ -626,6 +628,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.create-release.outputs.version }}
+          draft: true
           files: |
             build-source/packages/electron/dist/OpenChamber_ru-*-mac-x64.dmg
             build-source/packages/electron/dist/OpenChamber_ru-*-mac-x64.dmg.blockmap
@@ -744,6 +747,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.create-release.outputs.version }}
+          draft: true
           files: OpenChamber_ru-*-android.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -759,6 +763,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.create-release.outputs.version }}
+          draft: true
           files: install-linux.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
