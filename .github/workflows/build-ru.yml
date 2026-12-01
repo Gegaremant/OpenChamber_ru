@@ -374,7 +374,15 @@ jobs:
       # electron-builder сам называет файлы OpenChamber_ru-* (artifactName в
       # package.json) и кладёт рядом latest-linux.yml. Переименование после
       # сборки ломало манифест: в нём оставалось старое имя, и автообновление
-      # не находило файл. Публикуем как есть.
+      # не находило файл. Проверяем манифест до публикации.
+      - name: Verify Linux update manifest
+        run: |
+          set -euo pipefail
+          MANIFEST=build-source/packages/electron/dist/latest-linux.yml
+          test -f "$MANIFEST"
+          grep -q 'url: OpenChamber_ru-' "$MANIFEST"
+          echo "манифест автообновления готов: $MANIFEST"
+
       - name: Upload AppImage and update manifest to release
         uses: softprops/action-gh-release@v2
         with:
@@ -488,6 +496,14 @@ jobs:
             autofix-build.log
           if-no-files-found: ignore
 
+      - name: Verify Windows update manifest
+        run: |
+          set -euo pipefail
+          MANIFEST=build-source/packages/electron/dist/latest.yml
+          test -f "$MANIFEST"
+          grep -q 'url: OpenChamber_ru-' "$MANIFEST"
+          echo "манифест автообновления готов: $MANIFEST"
+
       - name: Upload Windows installer and update manifest to release
         uses: softprops/action-gh-release@v2
         with:
@@ -597,6 +613,14 @@ jobs:
             autofix-apply.log
             autofix-build.log
           if-no-files-found: ignore
+
+      - name: Verify macOS update manifest
+        run: |
+          set -euo pipefail
+          MANIFEST=build-source/packages/electron/dist/latest-mac.yml
+          test -f "$MANIFEST"
+          grep -q 'url: OpenChamber_ru-' "$MANIFEST"
+          echo "манифест автообновления готов: $MANIFEST"
 
       - name: Upload macOS artifacts and update manifest to release
         uses: softprops/action-gh-release@v2
