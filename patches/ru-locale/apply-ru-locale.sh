@@ -463,6 +463,25 @@ else
   echo "  → $MENU_FILE не найден, пропуск"
 fi
 
+# ============================================================
+# 10. Автообновление — смотрим наш репозиторий, а не апстрим
+# ============================================================
+# Иначе установленная RU-сборка предлагала бы и скачивала английский релиз
+# openchamber/openchamber. Скрипт переводит фиды и build.publish на
+# Gegaremant/OpenChamber_ru и даёт артефактам префикс OpenChamber_ru, чтобы
+# latest*.yml совпадали с именами файлов без переименования после сборки.
+echo ""
+echo "[обновления] Направляем автообновление в наш репозиторий..."
+if [ -f "$SCRIPT_DIR/patch-updater.mjs" ]; then
+  if ! node "$SCRIPT_DIR/patch-updater.mjs" "$(pwd)"; then
+    echo "  ✗ patch-updater.mjs завершился с ошибкой"
+    VERIFY_FAILED=1
+  fi
+else
+  echo "  ✗ не найден patch-updater.mjs"
+  VERIFY_FAILED=1
+fi
+
 # Выбрасываем из русских словарей ключи, которых больше нет в апстриме.
 # ru.ts типизирован как Record<I18nKey, string>, поэтому каждый оставшийся
 # устаревший ключ — ошибка компиляции (TS2353). Пока чистки не было, к v2.0.4
@@ -580,6 +599,22 @@ verify "словарь ru.settings.ts на месте" \
 verify "ExtensionsPage знает про ru" \
     "packages/ui/src/components/sections/extensions/ExtensionsPage.tsx" \
     "ru: (null|'ru'),"
+
+# Автообновление должно ходить в наш репозиторий, а не в апстрим.
+verify "обновления ищутся в Gegaremant/OpenChamber_ru" \
+    "packages/electron/updater-feed.mjs" "owner: 'Gegaremant'"
+verify "фид обновлений указывает на OpenChamber_ru" \
+    "packages/electron/updater-feed.mjs" "repo: 'OpenChamber_ru'"
+verify "electron-builder публикует в наш репозиторий" \
+    "packages/electron/package.json" '"repo": "OpenChamber_ru"'
+verify "артефакты называются OpenChamber_ru-*" \
+    "packages/electron/package.json" "OpenChamber_ru-"
+if [ -f "packages/electron/updater-feed.mjs" ] \
+   && grep -qE "downloads\.openchamber\.dev|openchamber/openchamber" \
+        "packages/electron/updater-feed.mjs"; then
+    echo "  ✗ updater-feed.mjs всё ещё ссылается на апстрим"
+    VERIFY_FAILED=1
+fi
 
 # Record<Locale,...> в тестах пасхалок появился в v2.6.1. На более старых
 # тегах файлов нет — проверяем только существующие.
