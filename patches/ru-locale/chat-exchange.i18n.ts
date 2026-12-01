@@ -20,5 +20,7 @@ export const chatExchangeI18n = {
     'chat.activityGroup.skill': '{count} навык',
     'chat.activityGroup.skills': '{count} навыков',
     'chat.activityGroup.failed': '{count} неудач',
+    'chat.activityGroup.step': '{count} шаг',
+    'chat.activityGroup.steps': '{count} шагов',
   },
 };

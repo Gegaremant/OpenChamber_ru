@@ -1,9 +1,9 @@
 /** Русский блок для markdown-outline.i18n.ts — вставляется в свежий файл апстрима. */
 export const markdownOutlineI18n = {
   ru: {
-    'filesView.preview.outline.label': 'Outline',
-    'filesView.preview.outline.placeholder': 'Go to heading…',
-    'filesView.preview.outline.noHeadings': 'No headings in this document',
-    'filesView.preview.outline.noMatches': 'No matching headings',
+    'filesView.preview.outline.label': 'Структура',
+    'filesView.preview.outline.placeholder': 'Перейти к заголовку…',
+    'filesView.preview.outline.noHeadings': 'В этом документе нет заголовков',
+    'filesView.preview.outline.noMatches': 'Совпадающих заголовков нет',
   },
 };

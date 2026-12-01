@@ -35,8 +35,8 @@ export const environmentI18n = {
     'settings.projects.environment.status.spawn': 'Не удалось запустить команду.',
     'settings.projects.environment.status.outputTooLarge': 'Последний запуск вывел слишком много и был остановлен. Ничего из него не применено.',
     'settings.projects.environment.status.failed': 'Последний запуск завершился ошибкой. Ничего из него не применено.',
-    'settings.environment.user.sharedServiceNote': 'Shared service: these reach Git, the terminal and project actions, but not OpenCode.',
-    'settings.environment.secrets.label': 'Saved secrets',
-    'settings.environment.secrets.info': 'Saved from an agent\'s secret card. Only the commands you confirm on that card get them.',
+    'settings.environment.user.sharedServiceNote': 'Общий сервис: эти достигают Git, терминала и действий проекта, но не OpenCode.',
+    'settings.environment.secrets.label': 'Сохранённые секреты',
+    'settings.environment.secrets.info': 'Сохранено с карты секрета агента. Только команды, подтверждённые вами на этой карте, получают их.',
   },
 };

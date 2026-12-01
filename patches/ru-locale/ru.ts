@@ -4506,4 +4506,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.workStatus.telemetry.firstOutputDescription': 'Среднее время ожидания от начала каждого шага модели до отправки чего‑либо: текста, рассуждения или вызова инструмента. В отличие от TTFT, шаги, открывающиеся вызовом инструмента, тоже учитываются. Скрыто для шагов OpenCode старше версии 2.3.0.',
   'chat.workStatus.loadedSkills.open': 'Открыть навык {name}',
   'chat.formCard.deferredNotice': 'Вы отправили сообщение до ответа. При отправке ваш ответ уйдёт как новое сообщение.',
+  'chat.liveActivity.working': 'Работает…',
+  'sessions.sidebar.session.status.failed': 'Последний ход не удался',
+  'contextPanel.browser.devServers.otherFolders': 'Другое',
 };

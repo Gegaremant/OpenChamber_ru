@@ -1,11 +1,11 @@
 /** Русский блок для integrate-conflict.i18n.ts — вставляется в свежий файл апстрима. */
 export const integrateConflictI18n = {
   ru: {
-    'gitView.integrate.conflict.changed': 'This integration moved on in another window. This is its current state.',
-    'gitView.integrate.conflict.alreadyOpen': 'An integration of these branches is already open. Continue or abort it first.',
-    'gitView.integrate.conflict.gone': 'This integration was already finished or aborted in another window.',
-    'gitView.integrate.conflict.busy': 'Another window is integrating commits in this repository. Try again when it finishes.',
-    'gitView.integrate.conflict.kept': 'Git couldn\'t remove the temporary checkout. It\'s listed as a worktree now, so you can delete it there.',
-    'gitView.integrate.conflict.sessionsHeld': 'The integration is over, but a session in its temporary checkout hasn\'t stopped or moved to the project yet. OpenChamber keeps trying; Continue tries again now.',
+    'gitView.integrate.conflict.changed': 'Эта интеграция продолжилась в другом окне. Это её текущее состояние.',
+    'gitView.integrate.conflict.alreadyOpen': 'Интеграция этих веток уже открыта. Продолжите или прервите её сначала.',
+    'gitView.integrate.conflict.gone': 'Эта интеграция уже была завершена или прервана в другом окне.',
+    'gitView.integrate.conflict.busy': 'Другое окно интегрирует коммиты в этом репозитории. Попробуйте снова, когда оно закончит.',
+    'gitView.integrate.conflict.kept': 'Git не смог удалить временную рабочую копию. Теперь она указана как рабочее дерево, поэтому вы можете удалить её там.',
+    'gitView.integrate.conflict.sessionsHeld': 'Интеграция завершена, но сессия в её временной рабочей копии ещё не остановилась и не переместилась в проект. OpenChamber продолжает попытки; Продолжить пробует снова сейчас.',
   },
 };

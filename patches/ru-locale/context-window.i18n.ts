@@ -1,15 +1,15 @@
 /** Русский блок для context-window.i18n.ts — вставляется в свежий файл апстрима. */
 export const contextWindowI18n = {
   ru: {
-    'contextPanel.zone.dropCenter': 'Center',
-    'contextPanel.zone.moveCenter': 'Move panel to the center',
-    'contextPanel.window.open': 'Open the panel in its own window',
-    'contextPanel.window.return': 'Return the panel to the chat window',
-    'contextPanel.window.show': 'Show the panel window',
-    'contextPanel.window.returnHere': 'Bring the panel back to this window',
-    'contextPanel.window.title': 'Panel',
-    'contextPanel.window.empty': 'Open something from the rail, or drag a tab here',
-    'contextPanel.window.blocked': 'The browser blocked the new window. Allow pop-ups for this site and try again.',
-    'contextPanel.window.failed': 'Couldn\'t open the panel window.',
+    'contextPanel.zone.dropCenter': 'Центр',
+    'contextPanel.zone.moveCenter': 'Переместить панель в центр',
+    'contextPanel.window.open': 'Открыть панель в отдельном окне',
+    'contextPanel.window.return': 'Вернуть панель в окно чата',
+    'contextPanel.window.show': 'Показать окно панели',
+    'contextPanel.window.returnHere': 'Вернуть панель в это окно',
+    'contextPanel.window.title': 'Панель',
+    'contextPanel.window.empty': 'Откройте что-нибудь на боковой панели или перетащите сюда вкладку',
+    'contextPanel.window.blocked': 'Браузер заблокировал новое окно. Разрешите всплывающие окна для этого сайта и повторите попытку.',
+    'contextPanel.window.failed': 'Не удалось открыть окно панели.',
   },
 };

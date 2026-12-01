@@ -1,8 +1,8 @@
 /** Русский блок для connection-heartbeat.i18n.ts — вставляется в свежий файл апстрима. */
 export const connectionHeartbeatI18n = {
   ru: {
-    'mobile.instances.heartbeat.latency': '{ms} ms',
-    'mobile.instances.heartbeat.latencyAria': 'Response time {ms} ms',
-    'mobile.instances.heartbeat.noAnswer': 'No answer',
+    'mobile.instances.heartbeat.latency': '{ms} мс',
+    'mobile.instances.heartbeat.latencyAria': 'Время ответа {ms} мс',
+    'mobile.instances.heartbeat.noAnswer': 'Нет ответа',
   },
 };

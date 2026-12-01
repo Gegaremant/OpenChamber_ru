@@ -87,5 +87,13 @@ export const providersI18n = {
     'settings.openchamber.defaults.chatsInfo': 'New chats outside a project start with these settings, including chats an agent or a scheduled task opens. An empty field uses the New sessions default.',
     'settings.openchamber.defaults.field.chatsModelUnavailableUsesGlobal': 'This model isn\'t available anymore, so new chats use the New sessions model.',
     'settings.openchamber.defaults.field.chatsModelUnavailable': 'This model isn\'t available anymore, so new chats use another model.',
+    'settings.providers.remove.action': 'Remove',
+    'settings.providers.remove.hint': 'Delete this provider from your OpenCode config, with its saved API keys and sign-ins.',
+    'settings.providers.remove.confirm.title': 'Remove {provider}?',
+    'settings.providers.remove.confirm.message': 'Its entry is deleted from:\n{files}\n\nIts saved API keys and sign-ins are deleted too. To use it again, add it from scratch.',
+    'settings.providers.remove.confirm.action': 'Remove',
+    'settings.providers.remove.toast.removed': '{provider} is removed',
+    'settings.providers.remove.toast.failed': 'Could not remove {provider}',
+    'settings.providers.remove.toast.notInConfig': '{provider} was not found in your OpenCode config files. Its saved keys were deleted.',
   },
 } as const;
