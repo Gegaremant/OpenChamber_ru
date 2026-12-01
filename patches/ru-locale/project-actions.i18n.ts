@@ -13,8 +13,8 @@ export const projectActionsI18n = {
     'commandPalette.item.openProjectActions': 'Действия проекта',
     'commandPalette.item.runProjectAction': 'Запустить: {name}',
     'commandPalette.item.stopProjectAction': 'Остановить: {name}',
-    'projectActions.header.allActions': 'All actions',
-    'projectActions.menu.agentBadge': 'by agent',
-    'projectActions.run.startedByAgent': 'Started by the agent',
+    'projectActions.header.allActions': 'Все действия',
+    'projectActions.menu.agentBadge': 'от агента',
+    'projectActions.run.startedByAgent': 'Запущено агентом',
   },
 };

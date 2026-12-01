@@ -1,14 +1,14 @@
 /** Русский блок для settings-hints.i18n.ts — вставляется в свежий файл апстрима. */
 export const settingsHintsI18n = {
   ru: {
-    'chat.auto.toast.unavailable.title': 'Auto is unavailable',
-    'chat.auto.toast.unavailable.description': 'No classification provider answers, so the chat switched to another model.',
-    'chat.auto.toast.unavailable.action': 'Open settings',
-    'smallModel.toast.unavailable.action': 'Open settings',
-    'settings.skills.catalog.add.toast.privateRepoNoIdentity': 'This repository is private. Add a Git identity that can access it, then scan again.',
-    'settings.skills.catalog.add.toast.setUpIdentity': 'Set up identity',
-    'settings.skills.catalog.shared.auth.identitiesHint': 'Configure identities in Settings → Git → Identities.',
-    'settings.remoteInstances.clientAuth.addDevice.transport.lanNeedsDesktopAccess': 'Set a Desktop UI password and allow other devices on your local network to open this app.',
-    'settings.remoteInstances.clientAuth.addDevice.transport.openNetworkSettings': 'Open network settings',
+    'chat.auto.toast.unavailable.title': 'Авто недоступен',
+    'chat.auto.toast.unavailable.description': 'Поставщик классификации не отвечает, поэтому чат переключился на другую модель.',
+    'chat.auto.toast.unavailable.action': 'Открыть настройки',
+    'smallModel.toast.unavailable.action': 'Открыть настройки',
+    'settings.skills.catalog.add.toast.privateRepoNoIdentity': 'Этот репозиторий приватный. Добавьте Git-идентичность с доступом к нему, затем выполните сканирование снова.',
+    'settings.skills.catalog.add.toast.setUpIdentity': 'Настроить идентичность',
+    'settings.skills.catalog.shared.auth.identitiesHint': 'Настройте идентичности в Настройки → Git → Идентичности.',
+    'settings.remoteInstances.clientAuth.addDevice.transport.lanNeedsDesktopAccess': 'Установите пароль Desktop UI и разрешите другим устройствам в локальной сети открывать это приложение.',
+    'settings.remoteInstances.clientAuth.addDevice.transport.openNetworkSettings': 'Открыть сетевые настройки',
   },
 };
