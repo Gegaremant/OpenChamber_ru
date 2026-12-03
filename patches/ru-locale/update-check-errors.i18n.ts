@@ -1,8 +1,8 @@
 /** Русский блок для update-check-errors.i18n.ts — вставляется в свежий файл апстрима. */
 export const updateCheckErrorsI18n = {
   ru: {
-    'updateDialog.error.checkServerError': 'GitHub didn\'t send the update files (HTTP {status}). The problem is on GitHub\'s side; check again in a few minutes.',
-    'updateDialog.error.checkOffline': 'Couldn\'t reach GitHub to check for updates. Check your internet connection and try again.',
-    'updateDialog.error.checkFailed': 'Couldn\'t check for updates: {detail}',
+    'updateDialog.error.checkServerError': 'GitHub не прислал файлы обновления (HTTP {status}). Проблема на стороне GitHub; повторите проверку через несколько минут.',
+    'updateDialog.error.checkOffline': 'Не удалось связаться с GitHub для проверки обновлений. Проверьте подключение к интернету и повторите попытку.',
+    'updateDialog.error.checkFailed': 'Не удалось проверить обновления: {detail}',
   },
 };

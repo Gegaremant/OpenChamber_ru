@@ -5,9 +5,9 @@ export const updateDialogCanaryI18n = {
     'updateDialog.canary.night': 'Canary · {date}',
     'updateDialog.canary.pair': 'Canary:',
     'updateDialog.canary.build': '{version} · {date}',
-    'updateDialog.changelog.changeCountSingle': '1 change',
-    'updateDialog.changelog.changeCountPlural': '{count} changes',
-    'updateDialog.changelog.showMore': 'Show {count} more',
-    'updateDialog.changelog.showLess': 'Show less',
+    'updateDialog.changelog.changeCountSingle': '1 изменение',
+    'updateDialog.changelog.changeCountPlural': '{count} изменений',
+    'updateDialog.changelog.showMore': 'Показать ещё {count}',
+    'updateDialog.changelog.showLess': 'Свернуть',
   },
 };
