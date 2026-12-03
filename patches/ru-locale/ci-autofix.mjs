@@ -16,6 +16,17 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Команды в workflow написаны для POSIX shell. На Windows-раннере их
+// выполняет Git Bash, а не cmd.exe: в нём есть sed/grep/test и tsc-шелл-скрипты.
+const commandShell = process.platform === 'win32'
+  ? [
+    process.env.CI_AUTOFIX_SHELL,
+    'C:\\Program Files\\Git\\bin\\bash.exe',
+    'C:\\Program Files\\Git\\usr\\bin\\bash.exe',
+    'bash',
+  ].filter(Boolean).find((candidate) => candidate === 'bash' || fs.existsSync(candidate)) || 'bash'
+  : '/bin/bash';
+
 // ============================================================
 // Аргументы
 // ============================================================
@@ -175,7 +186,7 @@ function runCommand(command) {
   console.log(`\n$ ${command}`);
   const r = spawnSync(command, {
     cwd: args.cwd,
-    shell: '/bin/bash',
+    shell: commandShell,
     encoding: 'utf8',
     maxBuffer: 100 * 1024 * 1024,
     timeout: 0,
@@ -284,7 +295,7 @@ function validateFile(abs) {
     return r.status === 0 ? null : `${path.basename(abs)}: ${(r.stderr || r.stdout || '').slice(0, 500)}`;
   }
   if (ext === '.sh' || ext === '.bash') {
-    const r = spawnSync('bash', ['-n', abs], { encoding: 'utf8' });
+    const r = spawnSync(commandShell, ['-n', abs], { encoding: 'utf8' });
     return r.status === 0 ? null : `${path.basename(abs)}: ${(r.stderr || r.stdout || '').slice(0, 500)}`;
   }
   if (ext === '.json') {

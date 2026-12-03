@@ -336,12 +336,12 @@ jobs:
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-apply.log
 
-      - name: Cache OpenCode CLI
+      - name: Cache OpenCode Server
         uses: actions/cache@v4
         with:
-          path: build-source/packages/electron/.cache/opencode-cli
-          key: opencode-cli-linux-x64-${{ needs.create-release.outputs.version }}
-          restore-keys: opencode-cli-linux-x64-
+          path: build-source/packages/electron/.cache/opencode-server
+          key: opencode-server-linux-x64-${{ needs.create-release.outputs.version }}
+          restore-keys: opencode-server-linux-x64-
 
       - name: Build AppImage (self-healing)
         env:
@@ -396,7 +396,10 @@ jobs:
 
   build-windows:
     needs: create-release
-    runs-on: ubuntu-24.04
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -422,12 +425,6 @@ jobs:
         with:
           name: ru-locale-${{ needs.create-release.outputs.version }}
           path: patches/ru-locale
-
-      - name: Install wine and build toolchain
-        run: |
-          sudo dpkg --add-architecture i386
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq wine64 build-essential python3 pkg-config
 
       - name: Setup bun
         uses: oven-sh/setup-bun@v2
@@ -462,12 +459,12 @@ jobs:
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-apply.log
 
-      - name: Cache OpenCode CLI
+      - name: Cache OpenCode Server
         uses: actions/cache@v4
         with:
-          path: build-source/packages/electron/.cache/opencode-cli
-          key: opencode-cli-win-x64-${{ needs.create-release.outputs.version }}
-          restore-keys: opencode-cli-win-x64-
+          path: build-source/packages/electron/.cache/opencode-server
+          key: opencode-server-win-x64-${{ needs.create-release.outputs.version }}
+          restore-keys: opencode-server-win-x64-
 
       - name: Build Windows installer (self-healing)
         env:
@@ -482,7 +479,7 @@ jobs:
         run: |
           set -o pipefail
           node patches/ru-locale/ci-autofix.mjs \
-            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run prepare:ripgrep && bun run bundle:main && bun run rebuild:native && bunx electron-builder --win nsis --x64 --publish=never" \
+            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run verify:opencode-server && bun run prepare:ripgrep && bun run bundle:main && bun run rebuild:native && node ./scripts/package.mjs --win --x64 --publish=never" \
             --attempts 2 \
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-build.log
@@ -579,12 +576,12 @@ jobs:
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-apply.log
 
-      - name: Cache OpenCode CLI
+      - name: Cache OpenCode Server
         uses: actions/cache@v4
         with:
-          path: build-source/packages/electron/.cache/opencode-cli
-          key: opencode-cli-mac-x64-${{ needs.create-release.outputs.version }}
-          restore-keys: opencode-cli-mac-x64-
+          path: build-source/packages/electron/.cache/opencode-server
+          key: opencode-server-mac-x64-${{ needs.create-release.outputs.version }}
+          restore-keys: opencode-server-mac-x64-
 
       - name: Build macOS app (unsigned DMG + ZIP, self-healing)
         env:
