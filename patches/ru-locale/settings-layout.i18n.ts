@@ -28,5 +28,12 @@ export const settingsLayoutI18n = {
     'settings.layout.general.mobileTabs.info': 'Вкладки панели, которая выдвигается справа. Удержите вкладку здесь или в панели, чтобы переставить её. Скрытая вкладка всё равно откроется, когда её запросят — например, при изменении файла в чате.',
     'settings.layout.general.mobileTabs.dragInstructions': 'Нажмите пробел, чтобы взять вкладку, стрелками переместите её и снова нажмите пробел, чтобы положить. Escape — отмена.',
     'settings.layout.chat.section.agentSwitching': 'Переключение субагентов',
+    'settings.outboundProxy.title': 'Исходящий прокси',
+    'settings.outboundProxy.url': 'URL прокси',
+    'settings.outboundProxy.help': 'Применяется к использованию OpenChamber, каталогам моделей и навыков, а также к проверкам обновлений сервера. Очистите URL, чтобы снова использовать окружение запуска сервера.',
+    'settings.outboundProxy.save': 'Сохранить',
+    'settings.outboundProxy.invalid': 'Введите HTTP- или HTTPS-URL прокси без учётных данных и пути.',
+    'settings.outboundProxy.loadFailed': 'Не удалось загрузить настройку прокси.',
+    'settings.outboundProxy.saveFailed': 'Не удалось сохранить настройку прокси. Попробуйте снова.',
   },
 };

@@ -6,5 +6,9 @@ export const fileEditorAidsI18n = {
     'filesView.editor.jsonSyntaxError': 'Разбор JSON прерывается здесь',
     'filesView.editor.importNotFound': 'Файл для {path} не найден',
     'filesView.editor.importLookupFailed': 'Не удалось найти {path}',
+    'filesView.editor.unknownEncoding': 'Неизвестная кодировка текста, файл доступен только для чтения.',
+    'filesView.toast.unencodableCharacter': 'В кодировке {encoding} файла нет символа "{character}".',
+    'filesView.toast.unknownEncodingSave': 'Неизвестная кодировка текста. Файл не был сохранён.',
+    'filesView.toast.encodingChanged': 'Кодировка файла изменилась на диске. Откройте его заново.',
   },
 };

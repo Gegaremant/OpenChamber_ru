@@ -20,5 +20,9 @@ export const uiBlocksI18n = {
     'chat.uiBlock.chart.total': 'Итого',
     'chat.uiBlock.partial': 'Часть этого блока не удалось отрисовать.',
     'chat.uiBlock.strayQuote': 'Кавычка может раньше времени завершить строку или отсутствовать: вставьте обратный слэш перед кавычкой внутри строки, как в \\"',
+    'chat.uiBlock.danglingCall': 'У вызова не закрыта скобка: пока открыта (, строки под ней читаются как его аргументы, поэтому добавьте соответствующую ) там, где вызов заканчивается, например root = Stack([note])',
+    'chat.uiBlock.note.addTo': 'Добавить заметку к {question}',
+    'chat.uiBlock.note.on': 'Заметка к {question}',
+    'chat.uiBlock.unusedNames': 'Определено, но нигде не используется: {names}',
   },
 };

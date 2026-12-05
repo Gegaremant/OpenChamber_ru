@@ -142,5 +142,7 @@ export const routingI18n = {
     'settings.classification.source.gemini.missing': 'Ключа Gemini нет ни здесь, ни в OpenCode, ни в GOOGLE_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY / GEMINI_API_KEY. Вставьте ключ ниже, чтобы использовать его.',
     'settings.classification.gemini.key.label': 'API-ключ Gemini',
     'settings.classification.gemini.key.info': 'Только для Jev. Хранится на сервере OpenChamber в отдельном файле и никогда не отправляется в браузер. Он имеет приоритет над ключом Google в OpenCode, который также открывает там доступ ко всем чат-моделям Gemini. После сохранения ключа Jev переключается на него.',
+    'chat.chatInput.permissionMode.pluginMissing': 'Права: спрашивать каждый раз. «Охранник безопасности» и «Принять всё» требуют плагин OpenChamber: Настройки → Общие → OpenCode Server.',
+    'chat.chatInput.permissionMode.remoteOpenCode': 'Права: спрашивать каждый раз. «Охранник безопасности» и «Принять всё» требуют OpenCode на этом компьютере.',
   },
 } as const;

@@ -202,5 +202,6 @@ export const referencePickerI18n = {
     'references.picker.preview.reviewer.commented': 'Прокомментировано',
     'references.picker.preview.reviewer.pending': 'Ожидает проверки',
     'references.picker.preview.reviewer.dismissed': 'Отклонено',
+    'references.picker.filter.labels.limit': 'До {count} меток',
   },
 };

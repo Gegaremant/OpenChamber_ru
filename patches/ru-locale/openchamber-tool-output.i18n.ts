@@ -161,5 +161,7 @@ export const openchamberToolOutputI18n = {
     'chat.waits.source.pr': 'Pull request',
     'chat.toolPart.openchamber.wait.waiting': 'Ожидание',
     'chat.toolPart.openchamber.wait.sources': 'Можно ждать',
+    'chat.toolPart.openchamber.lead.digestItemClosed': '{id}: закрыто',
+    'chat.toolPart.openchamber.lead.answeredRemoved': 'Отвечено, поэтому очередь покинули: {ids}',
   },
 };

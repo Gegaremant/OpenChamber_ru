@@ -22,5 +22,7 @@ export const chatExchangeI18n = {
     'chat.activityGroup.failed': '{count} неудач',
     'chat.activityGroup.step': '{count} шаг',
     'chat.activityGroup.steps': '{count} шагов',
+    'chat.exchange.hiddenSteps': '{count} свёрнуто',
+    'chat.exchange.worked': 'Работа',
   },
 };

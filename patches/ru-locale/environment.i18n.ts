@@ -38,5 +38,8 @@ export const environmentI18n = {
     'settings.environment.user.sharedServiceNote': 'Общий сервис: эти достигают Git, терминала и действий проекта, но не OpenCode.',
     'settings.environment.secrets.label': 'Сохранённые секреты',
     'settings.environment.secrets.info': 'Сохранено с карты секрета агента. Только команды, подтверждённые вами на этой карте, получают их.',
+    'settings.projects.environment.infoEnterprise': 'Добавлено в Git, терминал и действия проекта в этом проекте и его рабочих деревьях поверх переменных в разделе «Общие».',
+    'settings.projects.environment.agents.label': 'Передавать в команды оболочки субагентов',
+    'settings.projects.environment.agents.description': 'Субагент может вывести значение в чат, и чат передаётся провайдеру модели.',
   },
 };

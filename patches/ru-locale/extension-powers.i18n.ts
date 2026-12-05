@@ -61,5 +61,7 @@ export const extensionPowersI18n = {
     'chat.guestLink.noProject': 'Откройте проект, чтобы увидеть это в {name}.',
     'chat.guestLink.miniChat': '{name} открывается в главном окне. Откройте эту ссылку там.',
     'chat.guestLink.otherProject': '{name} не включён для этого проекта.',
+    'settings.extensions.capability.providerAccounts': 'Переключение учётных записей провайдеров',
+    'settings.extensions.capability.providerAccounts.detail': 'Список сохранённых учётных записей для всех подключённых провайдеров моделей; позволяет менять учётную запись, которую использует OpenChamber. Ключи и токены не передаются.',
   },
 };
