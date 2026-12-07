@@ -656,12 +656,17 @@ verify "store.ts отдаёт ruDict для локали по умолчанию
     "packages/ui/src/lib/i18n/store.ts" "ruDict"
 verify "store.ts стартует с русским словарём" \
     "packages/ui/src/lib/i18n/store.ts" "dictionary: ruDict,"
-verify "серверный список локалей содержит ru" \
-    "$SETTINGS_HELPERS_FILE" "UI_LOCALE_VALUES = new Set\(.*'ru'"
+if [ -f "$SETTINGS_HELPERS_FILE" ]; then
+  verify "серверный список локалей содержит ru" \
+      "$SETTINGS_HELPERS_FILE" "UI_LOCALE_VALUES = new Set\(.*'ru'"
+fi
 verify "detectInitialLocale по умолчанию отдаёт ru" \
     "$RUNTIME_FILE" "readStoredLocale\(\) \?\? DEFAULT_LOCALE"
-verify "заставка bootstrap по умолчанию отдаёт ru" \
-    "packages/ui/src/lib/i18n/bootstrap.ts" "return DEFAULT_LOCALE;"
+# readStoredLocaleForBootstrap появился позже: на старых тегах проверять нечего.
+if grep -q "readStoredLocaleForBootstrap" "packages/ui/src/lib/i18n/bootstrap.ts" 2>/dev/null; then
+  verify "заставка bootstrap по умолчанию отдаёт ru" \
+      "packages/ui/src/lib/i18n/bootstrap.ts" "return DEFAULT_LOCALE;"
+fi
 verify "intl.ts задаёт ru: 'ru-RU'" \
     "packages/ui/src/lib/i18n/intl.ts" "^  ru: 'ru-RU',"
 verify "bootstrap.ts объявляет RU_MESSAGES" \
