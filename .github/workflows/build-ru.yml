@@ -311,6 +311,16 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq rpm build-essential python3 pkg-config libsecret-1-dev
 
+      # Нативная нотификация собирается из Rust (native/notifier). Без неё
+      # упаковка падает на проверке содержимого app.asar: notifier missing.
+      - name: Install Rust for the notifier
+        shell: bash
+        run: |
+          if ! command -v cargo > /dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+
       - name: Install dependencies
         working-directory: build-source
         run: bun install --frozen-lockfile
@@ -356,7 +366,7 @@ jobs:
         run: |
           set -o pipefail
           node patches/ru-locale/ci-autofix.mjs \
-            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run prepare:ripgrep && bun run bundle:main && bun run rebuild:native && bunx electron-builder --linux --x64 --publish=never" \
+            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run prepare:ripgrep && bun run build:notifier && bun run bundle:main && bun run rebuild:native && bunx electron-builder --linux --x64 --publish=never" \
             --attempts 2 \
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-build.log
@@ -479,7 +489,7 @@ jobs:
         run: |
           set -o pipefail
           node patches/ru-locale/ci-autofix.mjs \
-            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run verify:opencode-server && bun run prepare:ripgrep && bun run bundle:main && bun run rebuild:native && node ./scripts/package.mjs --win --x64 --publish=never" \
+            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run verify:opencode-server && bun run prepare:ripgrep && bun run build:notifier && bun run bundle:main && bun run rebuild:native && node ./scripts/package.mjs --win --x64 --publish=never" \
             --attempts 2 \
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-build.log
@@ -598,7 +608,7 @@ jobs:
         run: |
           set -o pipefail
           node patches/ru-locale/ci-autofix.mjs \
-            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run prepare:ripgrep && bun run bundle:main && bun run rebuild:native && bunx electron-builder --mac --x64 --publish=never --config.mac.notarize=false --config.mac.hardenedRuntime=false" \
+            --command "cd build-source/packages/electron && bun run build:web-assets && (bun run prepare:opencode-server || bun run prepare:opencode-cli) && bun run prepare:ripgrep && bun run build:notifier && bun run bundle:main && bun run rebuild:native && bunx electron-builder --mac --x64 --publish=never --config.mac.notarize=false --config.mac.hardenedRuntime=false" \
             --attempts 2 \
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-build.log

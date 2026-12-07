@@ -150,6 +150,25 @@ perl -0pi -e "s/(uk: 'common\.language\.ukrainian',)(?!\n  ru: 'common\.language
 perl -0pi -e "s/return 'uk';(?!\n  \}\n  if \(normalized === 'ru')/return 'uk';\n  }\n  if (normalized === 'ru' || normalized.startsWith('ru-') || normalized === 'be' || normalized.startsWith('be-')) {\n    return 'ru';/s" "$RUNTIME_FILE"
 perl -0pi -e "s/export const DEFAULT_LOCALE: Locale = 'en';/export const DEFAULT_LOCALE: Locale = 'ru';/" "$RUNTIME_FILE"
 
+# Без сохранённого выбора интерфейс должен открываться по-русски. Раньше здесь
+# оставались язык ОС и navigator.languages: на англоязычной системе свежая
+# установка стартовала на английском, хотя сборка русская. Явный выбор
+# пользователя (localStorage) по-прежнему главнее.
+node -e "
+  const fs = require('fs');
+  const f = 'packages/ui/src/lib/i18n/runtime.ts';
+  const before = fs.readFileSync(f, 'utf8');
+  if (before.includes('Русская сборка: по умолчанию')) process.exit(0);
+  const s = before.replace(
+    /export function detectInitialLocale\(\): Locale \{[\s\S]*?\n\}/,
+    (m) => 'export function detectInitialLocale(): Locale {\n' +
+      '  // Русская сборка: по умолчанию русский, независимо от языка системы.\n' +
+      '  return readStoredLocale() ?? DEFAULT_LOCALE;\n' +
+      '}'
+  );
+  if (s !== before) fs.writeFileSync(f, s);
+"
+
 echo "  ✓ runtime.ts обновлён (RU — язык по умолчанию)"
 
 # ============================================================
@@ -164,7 +183,18 @@ perl -0pi -e "s/                      \? await import\('\.\/messages\/tr'\) as \
 perl -0pi -e "s/import \{ dict as enDict, type I18nKey \} from '\.\/messages\/en';(?!\nimport \{ dict as ruDict \})/import { dict as enDict, type I18nKey } from '.\/messages\/en';\nimport { dict as ruDict } from '.\/messages\/ru';/" packages/ui/src/lib/i18n/store.ts
 perl -0pi -e "s/\[\[DEFAULT_LOCALE, enDict\]\]/[[DEFAULT_LOCALE, ruDict]]/" packages/ui/src/lib/i18n/store.ts
 perl -0pi -e "s/dictionaries\.set\(DEFAULT_LOCALE, enDict\);/dictionaries.set(DEFAULT_LOCALE, ruDict);/" packages/ui/src/lib/i18n/store.ts
-perl -0pi -e "s/(  locale: DEFAULT_LOCALE,\n  )dictionary: enDict,/\$1dictionary: ruDict,/" packages/ui/src/lib/i18n/store.ts
+# Начальный словарь стора. Без этой правки стор стартует с locale: 'ru', но
+# dictionary: enDict: на старте applyLocale('ru', 'startup') видит, что ru-словарь
+# уже в кэше, локаль совпадает и... ничего не делает (set не вызывается). В
+# результате интерфейс английский, а в настройках выбран русский. Отступ в
+# апстриме плавает (2 и 4 пробела), поэтому подстановка не привязана к нему.
+node -e '
+  const fs = require("fs");
+  const f = "packages/ui/src/lib/i18n/store.ts";
+  const before = fs.readFileSync(f, "utf8");
+  const s = before.replace(/(locale: DEFAULT_LOCALE,\s*\n\s*)dictionary: enDict,/, "$1dictionary: ruDict,");
+  if (s !== before) fs.writeFileSync(f, s);
+'
 
 echo "  ✓ store.ts обновлён"
 
@@ -179,6 +209,37 @@ echo "[4/5] Модифицируем intl.ts..."
 perl -0pi -e "s/(uk: 'uk-UA',)(?!\s*\n?\s*ru:)/\$1\n  ru: 'ru-RU',/" packages/ui/src/lib/i18n/intl.ts
 
 echo "  ✓ intl.ts обновлён"
+
+# ============================================================
+# 4б. settings-helpers.ts — 'ru' в серверном списке локалей
+# ============================================================
+# Это не косметика, а причина, по которой русский «не держался». Сервер
+# валидирует сохранённые настройки по UI_LOCALE_VALUES и форматирует ответ
+# тем же sanitizeSettingsUpdate. Пока 'ru' в списке не было, PUT
+# /api/config/settings с {locale:'ru'} молча выбрасывал поле: клиент
+# переключался на русский, затем приходил ответ со старым locale (например,
+# 'de'), applyProfileLocale применял его — и интерфейс возвращался к прежнему
+# языку. Отсюда «секунду по-русски и обратно».
+echo ""
+echo "[4б/6] Добавляем ru в серверный UI_LOCALE_VALUES..."
+
+SETTINGS_HELPERS_FILE="packages/web/server/lib/settings/settings-helpers.ts"
+node -e "
+  const fs = require('fs');
+  const f = 'packages/web/server/lib/settings/settings-helpers.ts';
+  if (!fs.existsSync(f)) {
+    console.log('  → ' + f + ' не найден, пропуск');
+    process.exit(0);
+  }
+  const before = fs.readFileSync(f, 'utf8');
+  const s = before.replace(
+    /(const UI_LOCALE_VALUES = new Set\(\[)([^\]]*)(\]\))/,
+    (m, open, body, close) => /'ru'/.test(body) ? m : \`\${open}\${body}, 'ru'\${close}\`
+  );
+  if (s !== before) fs.writeFileSync(f, s);
+"
+
+echo "  ✓ settings-helpers.ts обновлён"
 
 # ============================================================
 # 5. bootstrap.ts — добавляем RU_MESSAGES (через node.js)
@@ -221,6 +282,15 @@ const RU_MESSAGES: BootstrapMessages = {
   if (!/\\n\\s*ru: RU_MESSAGES,/.test(content)) {
     content = content.replace(/uk: UK_MESSAGES,/, 'uk: UK_MESSAGES,\\n  ru: RU_MESSAGES,');
   }
+
+  // Заставка до React тоже должна быть русской: readStoredLocaleForBootstrap
+  // возвращал 'en', и при первом запуске на секунду мелькал английский текст.
+  content = content.replace(/^import \\{ ([^}]*) \\} from '\\.\\/runtime';\$/m, (m, names) =>
+    names.includes('DEFAULT_LOCALE') ? m : 'import { DEFAULT_LOCALE, ' + names + \" } from './runtime';\");
+  content = content.replace(
+    /(export const readStoredLocaleForBootstrap = \\(\\): Locale => \\{[\\s\\S]*?\\n\\};)/,
+    (fn) => fn.replace(/return 'en';/g, 'return DEFAULT_LOCALE;').replace(/: 'en';/g, ': DEFAULT_LOCALE;')
+  );
 
   fs.writeFileSync('packages/ui/src/lib/i18n/bootstrap.ts', content);
   console.log('  ✓ bootstrap.ts обновлён');
@@ -584,6 +654,14 @@ verify "store.ts импортирует словарь ru" \
     "packages/ui/src/lib/i18n/store.ts" "from './messages/ru'"
 verify "store.ts отдаёт ruDict для локали по умолчанию" \
     "packages/ui/src/lib/i18n/store.ts" "ruDict"
+verify "store.ts стартует с русским словарём" \
+    "packages/ui/src/lib/i18n/store.ts" "dictionary: ruDict,"
+verify "серверный список локалей содержит ru" \
+    "$SETTINGS_HELPERS_FILE" "UI_LOCALE_VALUES = new Set\(.*'ru'"
+verify "detectInitialLocale по умолчанию отдаёт ru" \
+    "$RUNTIME_FILE" "readStoredLocale\(\) \?\? DEFAULT_LOCALE"
+verify "заставка bootstrap по умолчанию отдаёт ru" \
+    "packages/ui/src/lib/i18n/bootstrap.ts" "return DEFAULT_LOCALE;"
 verify "intl.ts задаёт ru: 'ru-RU'" \
     "packages/ui/src/lib/i18n/intl.ts" "^  ru: 'ru-RU',"
 verify "bootstrap.ts объявляет RU_MESSAGES" \
