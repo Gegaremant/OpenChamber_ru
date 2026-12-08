@@ -125,5 +125,24 @@ if (!fs.existsSync(pkgFile)) {
   }
 }
 
+// ------------------------------------------------------------
+// 3. updater-feed.test.mjs — ожидания теста под наш репозиторий.
+// ------------------------------------------------------------
+// Тесты не входят в собранное приложение и CI их не запускает, но оставлять
+// в дереве проверки, которые заведомо падают после патча, — значит прятать
+// реальные регрессии. Приводим ожидания к тем же адресам, что и код.
+const feedTestFile = path.join(root, 'packages/electron/updater-feed.test.mjs');
+if (fs.existsSync(feedTestFile)) {
+  const before = fs.readFileSync(feedTestFile, 'utf8');
+  let after = before
+    .replace(/owner:\s*'openchamber'/g, `owner: '${OWNER}'`)
+    .replace(/repo:\s*'openchamber'/g, `repo: '${REPO}'`)
+    .replace(/https:\/\/github\.com\/openchamber\/openchamber\/releases\/download\/canary\//g, LATEST_ASSETS)
+    .replace(/https:\/\/downloads\.openchamber\.dev\/desktop\/(?:stable|canary)\//g, LATEST_ASSETS);
+  if (writeIfChanged(feedTestFile, before, after)) {
+    console.log('  ✓ updater-feed.test.mjs: ожидания обновлены под ' + OWNER + '/' + REPO);
+  }
+}
+
 console.log(`patch-updater: обновлено файлов — ${updated}.`);
 process.exit(0);

@@ -148,28 +148,14 @@ node -e "
 perl -0pi -e "s/'common\.language\.ukrainian' \| 'common\.language\.spanish' \| 'common\.language\.brazilianPortuguese' \| 'common\.language\.korean' \| 'common\.language\.polish' \| 'common\.language\.german' \| 'common\.language\.japanese' \| 'common\.language\.turkish'/'common.language.ukrainian' | 'common.language.spanish' | 'common.language.brazilianPortuguese' | 'common.language.korean' | 'common.language.polish' | 'common.language.german' | 'common.language.japanese' | 'common.language.turkish' | 'common.language.russian'/" "$RUNTIME_FILE"
 perl -0pi -e "s/(uk: 'common\.language\.ukrainian',)(?!\n  ru: 'common\.language\.russian',)/\$1\n  ru: 'common.language.russian',/" "$RUNTIME_FILE"
 perl -0pi -e "s/return 'uk';(?!\n  \}\n  if \(normalized === 'ru')/return 'uk';\n  }\n  if (normalized === 'ru' || normalized.startsWith('ru-') || normalized === 'be' || normalized.startsWith('be-')) {\n    return 'ru';/s" "$RUNTIME_FILE"
-perl -0pi -e "s/export const DEFAULT_LOCALE: Locale = 'en';/export const DEFAULT_LOCALE: Locale = 'ru';/" "$RUNTIME_FILE"
+# DEFAULT_LOCALE остаётся 'en' — это лишь запасной вариант, когда язык
+# системы не поддерживается. Язык при старте определяется из системы
+# (апстримный detectInitialLocale: сохранённый выбор → язык хоста →
+# navigator.languages → DEFAULT_LOCALE). Строка ниже сбрасывает 'ru', если
+# оно осталось от прошлой, ошибочной версии патча.
+perl -0pi -e "s/export const DEFAULT_LOCALE: Locale = 'ru';/export const DEFAULT_LOCALE: Locale = 'en';/" "$RUNTIME_FILE"
 
-# Без сохранённого выбора интерфейс должен открываться по-русски. Раньше здесь
-# оставались язык ОС и navigator.languages: на англоязычной системе свежая
-# установка стартовала на английском, хотя сборка русская. Явный выбор
-# пользователя (localStorage) по-прежнему главнее.
-node -e "
-  const fs = require('fs');
-  const f = 'packages/ui/src/lib/i18n/runtime.ts';
-  const before = fs.readFileSync(f, 'utf8');
-  if (before.includes('Русская сборка: по умолчанию')) process.exit(0);
-  const s = before.replace(
-    /export function detectInitialLocale\(\): Locale \{[\s\S]*?\n\}/,
-    (m) => 'export function detectInitialLocale(): Locale {\n' +
-      '  // Русская сборка: по умолчанию русский, независимо от языка системы.\n' +
-      '  return readStoredLocale() ?? DEFAULT_LOCALE;\n' +
-      '}'
-  );
-  if (s !== before) fs.writeFileSync(f, s);
-"
-
-echo "  ✓ runtime.ts обновлён (RU — язык по умолчанию)"
+echo "  ✓ runtime.ts обновлён (RU подключён, язык старта — из системы)"
 
 # ============================================================
 # 3. store.ts — добавляем динамический импорт для 'ru'
@@ -177,24 +163,28 @@ echo "  ✓ runtime.ts обновлён (RU — язык по умолчанию
 echo ""
 echo "[3/5] Модифицируем store.ts..."
 
-# (?!\n\s*: locale === 'ru') — повторный прогон иначе вклеил бы вторую ветку
-# locale === 'ru' в этот тернарник.
-perl -0pi -e "s/                      \? await import\('\.\/messages\/tr'\) as \{ dict: I18nDictionary \}\n                      : \{ dict: enDict \};\n  dictionaries\.set(?!\n\s*: locale === 'ru')/                      ? await import('.\/messages\/tr') as { dict: I18nDictionary }\n                      : locale === 'ru'\n                        ? await import('.\/messages\/ru') as { dict: I18nDictionary }\n                        : { dict: enDict };\n  dictionaries.set/s" packages/ui/src/lib/i18n/store.ts
-perl -0pi -e "s/import \{ dict as enDict, type I18nKey \} from '\.\/messages\/en';(?!\nimport \{ dict as ruDict \})/import { dict as enDict, type I18nKey } from '.\/messages\/en';\nimport { dict as ruDict } from '.\/messages\/ru';/" packages/ui/src/lib/i18n/store.ts
-perl -0pi -e "s/\[\[DEFAULT_LOCALE, enDict\]\]/[[DEFAULT_LOCALE, ruDict]]/" packages/ui/src/lib/i18n/store.ts
-perl -0pi -e "s/dictionaries\.set\(DEFAULT_LOCALE, enDict\);/dictionaries.set(DEFAULT_LOCALE, ruDict);/" packages/ui/src/lib/i18n/store.ts
-# Начальный словарь стора. Без этой правки стор стартует с locale: 'ru', но
-# dictionary: enDict: на старте applyLocale('ru', 'startup') видит, что ru-словарь
-# уже в кэше, локаль совпадает и... ничего не делает (set не вызывается). В
-# результате интерфейс английский, а в настройках выбран русский. Отступ в
-# апстриме плавает (2 и 4 пробела), поэтому подстановка не привязана к нему.
+# Добавляем ленивую загрузку словаря ru. Раньше эта ветка фактически не
+# вставлялась: старый perl искал якорь `dictionaries.set` после тернарника,
+# которого там нет, и молча ничего не делал. Сборка работала лишь потому,
+# что DEFAULT_LOCALE был 'ru' и ruDict лежал в кэше под этим ключом. Теперь
+# DEFAULT_LOCALE = 'en', поэтому ветка обязательна: иначе для locale 'ru'
+# importDictionary вернёт английский словарь.
 node -e '
   const fs = require("fs");
   const f = "packages/ui/src/lib/i18n/store.ts";
-  const before = fs.readFileSync(f, "utf8");
-  const s = before.replace(/(locale: DEFAULT_LOCALE,\s*\n\s*)dictionary: enDict,/, "$1dictionary: ruDict,");
-  if (s !== before) fs.writeFileSync(f, s);
+  let s = fs.readFileSync(f, "utf8");
+  if (!s.includes("await import(\"./messages/ru\")") && !s.includes("await import(\x27./messages/ru\x27)")) {
+    s = s.replace(
+      /\n([ \t]*): \{ dict: enDict \};\n([ \t]*return mod\.dict;)/,
+      (m, indent, rest) => "\n" + indent + ": locale === \x27ru\x27\n" + indent + "  ? await import(\x27./messages/ru\x27) as { dict: I18nDictionary }\n" + indent + "  : { dict: enDict };\n" + rest
+    );
+  }
+  fs.writeFileSync(f, s);
 '
+# Начальное состояние и кэш DEFAULT_LOCALE остаются английскими, как в
+# апстриме: DEFAULT_LOCALE = 'en' согласован с dictionary: enDict, а ruDict
+# подгружается лениво, когда detectInitialLocale вернёт 'ru' (русская система
+# или явный выбор пользователя).
 
 echo "  ✓ store.ts обновлён"
 
@@ -283,14 +273,28 @@ const RU_MESSAGES: BootstrapMessages = {
     content = content.replace(/uk: UK_MESSAGES,/, 'uk: UK_MESSAGES,\\n  ru: RU_MESSAGES,');
   }
 
-  // Заставка до React тоже должна быть русской: readStoredLocaleForBootstrap
-  // возвращал 'en', и при первом запуске на секунду мелькал английский текст.
-  content = content.replace(/^import \\{ ([^}]*) \\} from '\\.\\/runtime';\$/m, (m, names) =>
-    names.includes('DEFAULT_LOCALE') ? m : 'import { DEFAULT_LOCALE, ' + names + \" } from './runtime';\");
+  // Заставка до React должна следовать тому же языку, что и интерфейс:
+  // сохранённый выбор → язык хоста/ОС → запасной. detectInitialLocale уже
+  // реализует эту цепочку, поэтому переиспользуем её вместо жёсткого 'en'.
+  const beforeFn = content;
   content = content.replace(
-    /(export const readStoredLocaleForBootstrap = \\(\\): Locale => \\{[\\s\\S]*?\\n\\};)/,
-    (fn) => fn.replace(/return 'en';/g, 'return DEFAULT_LOCALE;').replace(/: 'en';/g, ': DEFAULT_LOCALE;')
+    /export const readStoredLocaleForBootstrap = \\(\\): Locale => \\{[\\s\\S]*?\\n\\};/,
+    'export const readStoredLocaleForBootstrap = (): Locale => detectInitialLocale();'
   );
+  // Импорты чистим только если функция действительно заменена: иначе
+  // readStoredLocaleForBootstrap продолжит использовать LOCALE_STORAGE_KEY и
+  // normalizeLocale, и их удаление сломает tsc.
+  if (content !== beforeFn) {
+    content = content.replace(
+      /^import \\{ ([^}]*) \\} from '\\.\\/runtime';\$/m,
+      (m, names) => {
+        const parts = names.split(',').map((s) => s.trim()).filter(Boolean)
+          .filter((name) => name !== 'LOCALE_STORAGE_KEY' && name !== 'normalizeLocale');
+        if (!parts.includes('detectInitialLocale')) parts.push('detectInitialLocale');
+        return 'import { ' + parts.join(', ') + \" } from './runtime';\";
+      }
+    );
+  }
 
   fs.writeFileSync('packages/ui/src/lib/i18n/bootstrap.ts', content);
   console.log('  ✓ bootstrap.ts обновлён');
@@ -522,15 +526,18 @@ fi
 echo ""
 echo "[6/6] Локализуем нативное меню Electron..."
 
-MENU_FILE="packages/electron/main.mjs"
-if [ -f "$MENU_FILE" ]; then
-  if [ -f "$SCRIPT_DIR/patch-menu.mjs" ]; then
-    node "$SCRIPT_DIR/patch-menu.mjs" "$MENU_FILE"
-  else
-    echo "  → patch-menu.mjs не найден, пропуск"
+# Нативное меню собирается из словаря menu-locales.mjs по выбранной локали,
+# поэтому хардкод русских подписей в main.mjs больше не нужен: он заставлял
+# бы меню оставаться русским даже на английском интерфейсе. Русские словари
+# меню и трея добавляет patch-native-locales.mjs.
+if [ -f "$SCRIPT_DIR/patch-native-locales.mjs" ]; then
+  if ! node "$SCRIPT_DIR/patch-native-locales.mjs" "$(pwd)"; then
+    echo "  ✗ patch-native-locales.mjs завершился с ошибкой"
+    VERIFY_FAILED=1
   fi
 else
-  echo "  → $MENU_FILE не найден, пропуск"
+  echo "  ✗ не найден patch-native-locales.mjs"
+  VERIFY_FAILED=1
 fi
 
 # ============================================================
@@ -648,24 +655,28 @@ verify "подпись языка ru в LOCALE_LABEL_KEYS" \
     "$RUNTIME_FILE" "^  ru: 'common\.language\.russian',"
 verify "нормализация ru/ru-RU/be" \
     "$RUNTIME_FILE" "normalized === 'ru'"
-verify "DEFAULT_LOCALE = 'ru'" \
-    "$RUNTIME_FILE" "^export const DEFAULT_LOCALE: Locale = 'ru';"
-verify "store.ts импортирует словарь ru" \
-    "packages/ui/src/lib/i18n/store.ts" "from './messages/ru'"
-verify "store.ts отдаёт ruDict для локали по умолчанию" \
-    "packages/ui/src/lib/i18n/store.ts" "ruDict"
-verify "store.ts стартует с русским словарём" \
-    "packages/ui/src/lib/i18n/store.ts" "dictionary: ruDict,"
+verify "DEFAULT_LOCALE = 'en' (запасной вариант, не навязанный русский)" \
+    "$RUNTIME_FILE" "^export const DEFAULT_LOCALE: Locale = 'en';"
+verify "store.ts подгружает словарь ru лениво" \
+    "packages/ui/src/lib/i18n/store.ts" "await import\('\./messages/ru'\)"
 if [ -f "$SETTINGS_HELPERS_FILE" ]; then
   verify "серверный список локалей содержит ru" \
       "$SETTINGS_HELPERS_FILE" "UI_LOCALE_VALUES = new Set\(.*'ru'"
 fi
-verify "detectInitialLocale по умолчанию отдаёт ru" \
-    "$RUNTIME_FILE" "readStoredLocale\(\) \?\? DEFAULT_LOCALE"
+# Язык старта берётся из системы: detectInitialLocale не должен быть перекрыт
+# жёстким 'ru'.
+verify "detectInitialLocale учитывает язык хоста/системы" \
+    "$RUNTIME_FILE" "__OPENCHAMBER_HOST_LANGUAGE__"
+verify "detectInitialLocale перебирает языки системы" \
+    "$RUNTIME_FILE" "navigator\.languages"
+if grep -q "Русская сборка: по умолчанию" "$RUNTIME_FILE" 2>/dev/null; then
+    echo "  ✗ detectInitialLocale всё ещё принудительно отдаёт ru"
+    VERIFY_FAILED=1
+fi
 # readStoredLocaleForBootstrap появился позже: на старых тегах проверять нечего.
 if grep -q "readStoredLocaleForBootstrap" "packages/ui/src/lib/i18n/bootstrap.ts" 2>/dev/null; then
-  verify "заставка bootstrap по умолчанию отдаёт ru" \
-      "packages/ui/src/lib/i18n/bootstrap.ts" "return DEFAULT_LOCALE;"
+  verify "заставка bootstrap берёт язык из detectInitialLocale" \
+      "packages/ui/src/lib/i18n/bootstrap.ts" "readStoredLocaleForBootstrap = \(\): Locale => detectInitialLocale\(\)"
 fi
 verify "intl.ts задаёт ru: 'ru-RU'" \
     "packages/ui/src/lib/i18n/intl.ts" "^  ru: 'ru-RU',"
@@ -682,6 +693,21 @@ verify "словарь ru.settings.ts на месте" \
 verify "ExtensionsPage знает про ru" \
     "packages/ui/src/components/sections/extensions/ExtensionsPage.tsx" \
     "ru: (null|'ru'),"
+
+# Нативное меню и трей: 'ru' должен быть в словарях, иначе Electron
+# показывает английские подписи.
+verify "нативное меню содержит ru" \
+    "packages/electron/menu-locales.mjs" "MENU_LOCALE_DICTIONARIES\.ru ="
+verify "контекстное меню содержит ru" \
+    "packages/electron/menu-locales.mjs" "CONTEXT_MENU_LABEL_DICTIONARIES\.ru ="
+verify "трей содержит ru" \
+    "packages/electron/tray-locales.mjs" "TRAY_LOCALE_DICTIONARIES\.ru ="
+verify "русский заголовок меню «Файл»" \
+    "packages/electron/menu-locales.mjs" '"file": "Файл"'
+verify "русский трей «Показать окно»" \
+    "packages/electron/tray-locales.mjs" '"showWindow": "Показать окно"'
+verify "язык меню по умолчанию берётся из системы" \
+    "packages/electron/early-startup.mjs" "RU_systemLocale\(\)"
 
 # Автообновление должно ходить в наш репозиторий, а не в апстрим.
 verify "обновления ищутся в Gegaremant/OpenChamber_ru" \

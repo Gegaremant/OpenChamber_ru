@@ -713,6 +713,15 @@ jobs:
             --context .github/workflows/build-ru.yml \
             2>&1 | tee autofix-apply.log
 
+      - name: Set Android app version
+        # build.gradle берёт versionName из OPENCHAMBER_ANDROID_VERSION_NAME,
+        # а без него подставляет "1.0" — именно это и показывала APK. versionCode
+        # делаем монотонным (минуты с эпохи, как в апстримном mobile-release.yml),
+        # чтобы новые сборки ставились поверх старых.
+        run: |
+          echo "OPENCHAMBER_ANDROID_VERSION_NAME=${{ needs.create-release.outputs.version }}" >> "$GITHUB_ENV"
+          echo "OPENCHAMBER_ANDROID_VERSION_CODE=$(( $(date -u +%s) / 60 ))" >> "$GITHUB_ENV"
+
       - name: Build APK (self-healing)
         env:
           # ANDROID_HOME намеренно не задаём: раннер уже экспортирует путь
