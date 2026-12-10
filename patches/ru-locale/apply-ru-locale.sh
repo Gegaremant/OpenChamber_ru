@@ -251,6 +251,8 @@ const RU_MESSAGES: BootstrapMessages = {
   disconnected: 'Отключено',
   reconnecting: 'Повторное подключение…',
   initialDataLoadFailed: 'OpenCode подключён, но не удалось выполнить начальную загрузку данных.',
+  startupLoadFailed: "OpenChamber не загрузился",
+  reload: "Перезагрузить",
   cliNotFound: 'OpenCode CLI не найден. Сначала установите его.',
   providersReady: '✓ Провайдеры',
   providersLoading: '… Провайдеры',
@@ -559,6 +561,25 @@ else
   VERIFY_FAILED=1
 fi
 
+# ============================================================
+# 10б. Версия мобильных сборок — из одного места (package.json)
+# ============================================================
+# Android-манифест подставлял versionName = "1.0", когда CI не передал
+# OPENCHAMBER_ANDROID_VERSION_NAME. В опубликованном APK это и было видно.
+# Скрипт читает корневой package.json (он совпадает с тегом релиза),
+# добавляет release-сборку и проверяет, что подпись не потерялась.
+echo ""
+echo "[версия] Мобильная версия из package.json..."
+if [ -f "$SCRIPT_DIR/patch-mobile-version.mjs" ]; then
+  if ! node "$SCRIPT_DIR/patch-mobile-version.mjs" "$(pwd)"; then
+    echo "  ✗ patch-mobile-version.mjs завершился с ошибкой"
+    VERIFY_FAILED=1
+  fi
+else
+  echo "  ✗ не найден patch-mobile-version.mjs"
+  VERIFY_FAILED=1
+fi
+
 # Выбрасываем из русских словарей ключи, которых больше нет в апстриме.
 # ru.ts типизирован как Record<I18nKey, string>, поэтому каждый оставшийся
 # устаревший ключ — ошибка компиляции (TS2353). Пока чистки не было, к v2.0.4
@@ -734,6 +755,22 @@ fi
 if [ -f "packages/ui/src/lib/easter-eggs/easterEggCopy.ts" ]; then
   verify "easterEggCopy.ts грузит ru" \
       "packages/ui/src/lib/easter-eggs/easterEggCopy.ts" "^  ru: "
+fi
+
+# Версия Android не должна откатываться к жёсткому "1.0". В CI её задаёт
+# OPENCHAMBER_ANDROID_VERSION_NAME из тега релиза, а запасное значение
+# берётся из корневого package.json — единого источника для всех сборок.
+verify "Android versionName берётся из package.json, а не из \"1.0\"" \
+    "packages/mobile/android/app/build.gradle" "versionName ciVersionName \?: packageVersion"
+verify "Android build.gradle читает корневой package.json" \
+    "packages/mobile/android/app/build.gradle" "def packageVersion = new groovy.json.JsonSlurper"
+verify "Android release-сборка использует постоянную подпись" \
+    "packages/mobile/android/app/build.gradle" "signingConfig signingConfigs\.release"
+verify "добавлен скрипт build:android:release" \
+    "packages/mobile/package.json" "build:android:release"
+if [ -f "packages/mobile/ios/App/App.xcodeproj/project.pbxproj" ]; then
+  verify "iOS MARKETING_VERSION не 1.0" \
+      "packages/mobile/ios/App/App.xcodeproj/project.pbxproj" "MARKETING_VERSION = [0-9]"
 fi
 
 # LOCALES: 'ru' должен быть не просто в типе, но и в самом массиве,
