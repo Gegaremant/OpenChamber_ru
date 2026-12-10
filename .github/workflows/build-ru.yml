@@ -722,11 +722,23 @@ jobs:
           echo "OPENCHAMBER_ANDROID_VERSION_NAME=${{ needs.create-release.outputs.version }}" >> "$GITHUB_ENV"
           echo "OPENCHAMBER_ANDROID_VERSION_CODE=$(( $(date -u +%s) / 60 ))" >> "$GITHUB_ENV"
 
-      - name: Build APK (self-healing)
+      - name: Prepare Android keystore
         env:
-          # ANDROID_HOME намеренно не задаём: раннер уже экспортирует путь
-          # к установленному SDK, а `${{ env.ANDROID_HOME }}` в env шага
-          # подставил бы пустую строку и сломал сборку.
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" ]]; then
+            echo "ANDROID_KEYSTORE_BASE64 secret is required" >&2
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/openchamber-ru-release.keystore"
+
+      - name: Build signed Android release
+        env:
+          OPENCHAMBER_ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/openchamber-ru-release.keystore
+          OPENCHAMBER_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          OPENCHAMBER_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          OPENCHAMBER_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           TRANSLATE_API_USER: ${{ secrets.TRANSLATE_API_USER }}
           TRANSLATE_API_PASS: ${{ secrets.TRANSLATE_API_PASS }}
@@ -737,11 +749,9 @@ jobs:
           TRANSLATE_POOL: ${{ secrets.TRANSLATE_POOL }}
         run: |
           set -o pipefail
-          node patches/ru-locale/ci-autofix.mjs \
-            --command "cd build-source/packages/mobile && bun run build:android:debug" \
-            --attempts 2 \
-            --context .github/workflows/build-ru.yml \
-            2>&1 | tee autofix-build.log
+          cd build-source/packages/mobile
+          bun run sync
+          ./android/gradlew -p android assembleRelease
 
       - name: Upload build logs
         if: always()
@@ -753,10 +763,14 @@ jobs:
             autofix-build.log
           if-no-files-found: ignore
 
-      - name: Rename APK
+      - name: Verify APK signature
+        run: |
+          apksigner verify --print-certs "build-source/packages/mobile/android/app/build/outputs/apk/release/app-release.apk"
+
+      - name: Rename release APK
         run: |
           VERSION="${{ needs.create-release.outputs.version }}"
-          cp build-source/packages/mobile/android/app/build/outputs/apk/debug/app-debug.apk \
+          cp build-source/packages/mobile/android/app/build/outputs/apk/release/app-release.apk \
              "OpenChamber_ru-${VERSION}-android.apk"
 
       - name: Upload APK to release
