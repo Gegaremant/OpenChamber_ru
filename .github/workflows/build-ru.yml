@@ -478,6 +478,12 @@ jobs:
 
       - name: Build Windows installer (self-healing)
         env:
+          # Префикс NODE_OPTIONS=... из скрипта packages/web на Windows не
+          # применяется (bun запускает команду без POSIX-префикса), поэтому
+          # vite собирал UI с общим лимитом 4096 МБ из env workflow и падал:
+          # "Ineffective mark-compacts near heap limit" на этапе рендера чанков.
+          # Linux/macOS доходят на 6144-8192, здесь ставим те же 8192.
+          NODE_OPTIONS: '--max-old-space-size=8192'
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           TRANSLATE_API_USER: ${{ secrets.TRANSLATE_API_USER }}
           TRANSLATE_API_PASS: ${{ secrets.TRANSLATE_API_PASS }}
@@ -764,8 +770,30 @@ jobs:
           if-no-files-found: ignore
 
       - name: Verify APK signature
+        # apksigner не попадает в PATH на ubuntu-раннере: он лежит в
+        # $ANDROID_HOME/build-tools/<версия>/apksigner. Проверяем не только
+        # валидность подписи, но и отпечаток нашего постоянного release-ключа:
+        # если signingConfigs.release не включится, APK молча подпишется
+        # debug-ключом и перестанет ставиться поверх прошлых сборок.
         run: |
-          apksigner verify --print-certs "build-source/packages/mobile/android/app/build/outputs/apk/release/app-release.apk"
+          set -euo pipefail
+          APK="build-source/packages/mobile/android/app/build/outputs/apk/release/app-release.apk"
+          test -f "$APK"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [[ -z "$SDK" ]]; then
+            echo "::error::ANDROID_HOME и ANDROID_SDK_ROOT не заданы" >&2
+            exit 1
+          fi
+          APKSIGNER="$(ls -1 "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)"
+          if [[ -z "$APKSIGNER" ]]; then
+            echo "::error::apksigner не найден в $SDK/build-tools" >&2
+            exit 1
+          fi
+          echo "apksigner: $APKSIGNER"
+          "$APKSIGNER" verify --print-certs "$APK" | tee apksigner.log
+          grep -qi "D1:85:69:34:0F:D2:F5:23:75:4D:69:32:55:82:AB:45:2E:DB:D6:72:1C:D0:69:5D:4A:11:FD:19:FE:1B:99:6A" apksigner.log \
+            || { echo "::error::APK подписан не нашим постоянным release-ключом" >&2; exit 1; }
+          echo "✓ подпись постоянным release-ключом подтверждена"
 
       - name: Rename release APK
         run: |
