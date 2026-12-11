@@ -46,5 +46,7 @@ export const pluginPanelI18n = {
     'chat.chatInput.toast.guestNotOnPhone': '{name} не открывается на телефоне. Откройте его в OpenChamber в вебе или на десктопе.',
     'contextRail.surface.plugin.listeningAria': '{label}, использует ваш микрофон',
     'contextRail.surface.plugin.listeningTooltip': 'Использует ваш микрофон',
+    'contextPanel.plugin.toolDialog.description': 'The extension is showing the item from the tool card you clicked.',
+    'chat.toolPart.cardOpenFailed': 'Couldn\'t open this in {name}.',
   },
 } as const;

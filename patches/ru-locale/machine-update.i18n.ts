@@ -1,0 +1,28 @@
+/** Русский блок для machine-update.i18n.ts — вставляется в свежий файл апстрима. */
+export const machineUpdateI18n = {
+  ru: {
+    'machineUpdate.action': 'Обновить',
+    'machineUpdate.actionNamed': 'Обновить {machine}',
+    'machineUpdate.tooltip': 'Обновить OpenChamber на {machine} ({current} → {latest})',
+    'machineUpdate.status.available': 'Доступно обновление: {current} → {latest}',
+    'machineUpdate.status.installing': 'Обновление OpenChamber на {machine}',
+    'machineUpdate.status.restarting': 'Ожидание перезапуска {machine}',
+    'machineUpdate.status.queued': 'Обновление устанавливается на {machine}. Перезапустите OpenChamber там после завершения.',
+    'machineUpdate.onMachineOnce': 'Обновите OpenChamber на самом {machine} один раз. После этого вы сможете обновлять его отсюда.',
+    'machineUpdate.blocked.enterprise': 'Ваша организация управляет обновлениями на {machine}.',
+    'machineUpdate.blocked.openCode': 'Обновлению требуется OpenCode {version} на {machine}. Сначала обновите OpenCode там.',
+    'machineUpdate.blocked.onMachine': 'Доступна версия {latest}. Установите её на самом {machine}.',
+    'machineUpdate.failure.install': 'Обновление не удалось на {machine}. Предыдущая версия снова запущена.',
+    'machineUpdate.failure.installVersion': 'Обновление не удалось на {machine}. Она всё ещё работает на {version}.',
+    'machineUpdate.failure.unchanged': '{machine} перезапустился, но всё ещё работает на {version}. Обновите OpenChamber на том компьютере.',
+    'machineUpdate.failure.timeout': '{machine} не вернулся в течение 10 минут. Проверьте OpenChamber на том компьютере.',
+    'machineUpdate.failure.request': 'Не удалось запустить обновление на {machine}.',
+    'machineUpdate.toast.updated': 'OpenChamber на {machine} обновлён до {version}',
+    'machineUpdate.toast.updatedNoVersion': 'OpenChamber на {machine} обновлён',
+    'machineUpdate.toast.failed': 'Не удалось обновить OpenChamber на {machine}',
+    'machineUpdate.confirm.title': 'Обновить OpenChamber на {machine}?',
+    'machineUpdate.confirm.busyOne': '1 сессия выполняется на {machine}. Она будет прервана во время перезапуска OpenChamber.',
+    'machineUpdate.confirm.busyMany': '{count} сессий выполняется на {machine}. Они будут прерваны во время перезапуска OpenChamber.',
+    'machineUpdate.confirm.action': 'Обновить и перезапустить',
+  },
+};

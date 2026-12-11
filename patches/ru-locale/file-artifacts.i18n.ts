@@ -84,5 +84,10 @@ export const fileArtifactsI18n = {
     'diffView.document.truncated': 'Показаны первые {shown} из {total} изменённых ячеек',
     'diffView.document.failed': 'Этот документ не удалось сравнить.',
     'diffView.document.noContentChange': 'Содержимое этого документа не изменилось.',
+    'filesView.artifact.pdf.fit': 'По размеру',
+    'filesView.artifact.pdf.fitTitle': 'Подогнать страницу под панель',
+    'filesView.artifact.pdf.actualTitle': 'Показать страницу в реальном размере',
+    'filesView.artifact.pdf.zoomOut': 'Уменьшить масштаб',
+    'filesView.artifact.pdf.zoomIn': 'Увеличить масштаб',
   },
 } as const;

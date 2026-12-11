@@ -37,5 +37,8 @@ export const receivedPagesI18n = {
     'chat.sharedPage.list.empty': 'Никто ещё не поделился с вами страницей.',
     'contextPanel.mode.pages': 'Общие страницы',
     'contextRail.surface.pages.description': 'Страницы, которыми с вами поделились по ссылке',
+    'chat.sharedPage.list.waitingCount': 'Ожидание вашего ответа: {count}',
+    'chat.sharedPage.panel.moreActions': 'Другие действия',
+    'chat.sharedPage.list.receivedCaption': 'Поделились с вами',
   },
 };

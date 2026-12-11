@@ -94,5 +94,10 @@ export const sidebarSectionsI18n = {
     'sessions.sidebar.sections.choosePages': 'Выбрать страницы',
     'sessions.sidebar.sections.template.recent': 'Недавние',
     'sessions.sidebar.sections.batchSize': 'Сессий до «Показать ещё»',
+    'sessions.sidebar.pages.expand': 'Развернуть страницы',
+    'sessions.sidebar.pages.collapse': 'Свернуть страницы',
+    'sessions.sidebar.project.actions.showInExplorer': 'Показать в проводнике',
+    'sessions.sidebar.project.actions.showInFileManager': 'Показать в файловом менеджере',
+    'sessions.sidebar.sections.handle': '{name} раздел',
   },
 };

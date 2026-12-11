@@ -12,5 +12,10 @@ export const connectionUnavailableI18n = {
     'connection.unavailable.copyLogs': 'Скопировать логи',
     'connection.unavailable.logsCopied': 'Логи скопированы',
     'connection.unavailable.logsCopyFailed': 'Не удалось скопировать логи',
+    'connection.unavailable.keepWriting': 'Вы можете продолжать читать и писать.',
+    'connection.unavailable.options': 'Параметры подключения',
+    'connection.unavailable.reconnectToSend': 'Переподключитесь, чтобы отправить',
+    'connection.unavailable.reconnectToStop': 'Переподключитесь, чтобы остановить',
+    'connection.unavailable.reconnectToSubmit': 'Переподключитесь, чтобы отправить',
   },
 };

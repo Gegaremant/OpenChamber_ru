@@ -40,5 +40,6 @@ export const projectKnowledgeI18n = {
     'planView.todos.title': 'Задачи',
     'rightSidebar.contextNotesTodo.toast.movePlanUnsaved': 'Последние изменения плана не удалось сохранить, поэтому он остался на месте.',
     'rightSidebar.contextNotesTodo.toast.loadSharedPlansFailed': 'Не удалось прочитать планы в репозитории',
+    'rightSidebar.contextNotesTodo.pin.copy': 'Добавить копию в эту сессию',
   },
 };

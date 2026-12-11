@@ -38,5 +38,6 @@ export const secretRequestI18n = {
     'chat.secretForget.confirm': 'Забыть их',
     'chat.secretForget.keep': 'Сохранить их',
     'chat.secretForget.failed': 'Сохранённые секреты не были забыты',
+    'chat.secretRequest.onMachine': 'Ответьте на эту карточку в окне OpenChamber на машине, где запущена эта сессия.',
   },
 };

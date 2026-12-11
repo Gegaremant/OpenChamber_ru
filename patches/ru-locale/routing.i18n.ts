@@ -144,5 +144,9 @@ export const routingI18n = {
     'settings.classification.gemini.key.info': 'Только для Jev. Хранится на сервере OpenChamber в отдельном файле и никогда не отправляется в браузер. Он имеет приоритет над ключом Google в OpenCode, который также открывает там доступ ко всем чат-моделям Gemini. После сохранения ключа Jev переключается на него.',
     'chat.chatInput.permissionMode.pluginMissing': 'Права: спрашивать каждый раз. «Охранник безопасности» и «Принять всё» требуют плагин OpenChamber: Настройки → Общие → OpenCode Server.',
     'chat.chatInput.permissionMode.remoteOpenCode': 'Права: спрашивать каждый раз. «Охранник безопасности» и «Принять всё» требуют OpenCode на этом компьютере.',
+    'settings.classification.custom.format.label': 'Формат API',
+    'settings.classification.custom.format.info': 'System One — это API TypeSafe. Decisions — это формат /v1/decisions, используемый OpenAI и Vercel AI Gateway.',
+    'settings.classification.custom.format.systemone': 'System One',
+    'settings.classification.custom.format.decisions': 'Decisions',
   },
 } as const;

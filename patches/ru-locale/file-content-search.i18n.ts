@@ -12,5 +12,9 @@ export const fileContentSearchI18n = {
     'sidebarFilesTree.contentSearch.unavailable': 'Этот сервер не умеет искать по содержимому файлов: на нём нет ripgrep.',
     'sidebarFilesTree.contentSearch.invalidPattern': 'Это регулярное выражение некорректно.',
     'sidebarFilesTree.contentSearch.failed': 'Поиск не удался: {message}',
+    'fileContentSearchPalette.title': 'Найти в файлах',
+    'fileContentSearchPalette.description': 'Поиск содержимого файлов в текущем проекте.',
+    'fileContentSearchPalette.hiddenFiles': 'Включить скрытые файлы',
+    'fileContentSearchPalette.ignoredFiles': 'Включить игнорируемые файлы',
   },
 };

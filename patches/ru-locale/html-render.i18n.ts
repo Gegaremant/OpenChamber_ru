@@ -22,5 +22,8 @@ export const htmlRenderI18n = {
     'chat.htmlRender.pageNotDrawn': 'Эту страницу не удалось отрисовать.',
     'chat.htmlRender.undelivered': 'ещё не доставлено агенту',
     'chat.htmlRender.loadingImages': 'Загрузка изображений',
+    'chat.htmlRender.declineDiscardTitle': 'Отбросить заметку и отклонить?',
+    'chat.htmlRender.declineDiscardMessage': 'Отклонение закрывает эту страницу без отправки написанной вами заметки.',
+    'chat.htmlRender.declineDiscardAction': 'Отбросить и отклонить',
   },
 };

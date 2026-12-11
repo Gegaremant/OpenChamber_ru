@@ -155,5 +155,6 @@ export const sourceBoardI18n = {
     'sourceBoard.assignees.empty': 'Не назначено',
     'sourceBoard.assignees.saveFailed': 'Не удалось изменить ответственных на {reference}',
     'sourceBoard.checks.incomplete': 'Не удалось прочитать все проверки на последнем коммите. Повторяем попытку.',
+    'sourceBoard.actions.closeIssueDuplicate': 'Закрыть как дубликат',
   },
 };

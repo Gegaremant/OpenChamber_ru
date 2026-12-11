@@ -84,5 +84,8 @@ export const firstPartyIntegrationsI18n = {
     'settings.integrations.tracker.toast.unavailable': 'Расширение {provider} не отвечает в данный момент. Попробуйте снова через некоторое время.',
     'settings.integrations.tracker.toast.superseded': 'Действие от другой учетной записи заменило это. Попробуйте снова.',
     'settings.integrations.tracker.toast.connectFailed': 'Не удалось подключиться к {provider}.',
+    'settings.integrations.tracker.actions.reconnect': 'Переподключить',
+    'settings.integrations.tracker.toast.instanceInvalid': 'Введите адрес сервера как HTTPS-адрес, например https://example.org.',
+    'settings.integrations.tracker.toast.accountMismatch': 'Вы вошли в {provider} под другой учётной записью. Войдите под учётной записью, которую переподключаете.',
   },
 };

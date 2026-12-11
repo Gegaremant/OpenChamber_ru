@@ -23,5 +23,6 @@ export const snippetsI18n = {
     'settings.snippets.sidebar.dialog.discard': 'Отменить',
     'chat.snippetAutocomplete.action.create': 'Создать #{name}',
     'chat.snippetAutocomplete.action.saveDraft': 'Сохранить черновик как #{name}',
+    'snippets.name.savedAs': 'Сохранено как {name}',
   },
 };

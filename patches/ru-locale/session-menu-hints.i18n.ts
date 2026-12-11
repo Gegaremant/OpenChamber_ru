@@ -33,5 +33,6 @@ export const sessionMenuHintsI18n = {
     'sessions.sidebar.session.menu.openInRunOverviewTarget': 'Обзоре запуска',
     'sessions.sidebar.session.menuHint.trackPinned': 'Закреплённые сессии не показываются в разделе «В работе». Чтобы изменить это, включите «Также в работе» у «Закреплённых» в настройках разделов.',
     'sessions.sidebar.session.menuHint.trackPinnedTouch': 'Включите «Закреплённые могут быть в работе» в меню отображения.',
+    'sessions.sidebar.session.menuHint.copySessionLink': 'Скопируйте ссылку, которая откроет эту сессию в OpenChamber. Вставьте её в сообщение, чтобы упомянуть сессию.',
   },
 };

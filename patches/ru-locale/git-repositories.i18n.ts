@@ -19,5 +19,7 @@ export const gitRepositoriesI18n = {
     'gitView.repositories.revertAllInDescriptionSingle': 'Отменить изменения в {count} файле в {name}? Это действие нельзя отменить.',
     'gitView.repositories.revertAllInDescriptionPlural': 'Отменить изменения в {count} файлах в {name}? Это действие нельзя отменить.',
     'gitView.commit.titleInRepository': 'Коммит в {name}',
+    'gitView.repositories.showAllRepositories': 'Показать все репозитории',
+    'gitView.repositories.stageAllIn': 'Добавить все в индекс в {name}',
   },
 };

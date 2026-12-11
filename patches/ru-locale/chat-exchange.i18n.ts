@@ -24,5 +24,7 @@ export const chatExchangeI18n = {
     'chat.activityGroup.steps': '{count} шагов',
     'chat.exchange.hiddenSteps': '{count} свёрнуто',
     'chat.exchange.worked': 'Работа',
+    'chat.activityGroup.showEarlier': 'Показать {count} ранее',
+    'chat.activityGroup.showLess': 'Показать меньше',
   },
 };

@@ -180,5 +180,8 @@ export const extensionsSettingsI18n = {
     'settings.extensions.folders.browse.aria': 'Выбрать папку',
     'settings.extensions.folders.toast.failed': 'Не удалось сохранить папки. Попробуйте снова.',
     'settings.extensions.folders.toast.invalid': 'Укажите каждую папку полным путём, например ~/projects/work.',
+    'settings.extensions.capability.urlSchemes': 'Открывать ссылки в других приложениях',
+    'settings.extensions.capability.urlSchemes.detail': 'Его страницы могут открывать эти ссылки приложений без повторного запроса, включая любые данные, которые несет ссылка:',
+    'settings.extensions.toast.approvalStale': 'Расширение изменило то, о чем запрашивает разрешение. Проверьте это снова.',
   },
 } as const;

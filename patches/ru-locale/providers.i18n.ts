@@ -105,5 +105,13 @@ export const providersI18n = {
     'settings.providers.accounts.method.keyAdded': 'Ключ API · добавлен {date}',
     'settings.providers.accounts.method.oauthAdded': 'Вход выполнен · добавлено {date}',
     'settings.providers.accounts.method.externalAdded': 'Внешние учётные данные · добавлено {date}',
+    'settings.providers.accounts.checkRenew': 'Проверить / обновить',
+    'settings.providers.accounts.checkRenewAria': 'Проверить и обновить {account}',
+    'settings.providers.accounts.signInAgain': 'Войти снова',
+    'settings.providers.accounts.signInAgainFor': 'Войти снова в {account}',
+    'settings.providers.accounts.renew.renewed': 'Вход обновлён.',
+    'settings.providers.accounts.renew.needsSignIn': 'Срок входа истёк. Войдите снова.',
+    'settings.providers.accounts.renew.unsupported': 'Этот вход нельзя обновить здесь.',
+    'settings.providers.accounts.renew.failed': 'Не удалось проверить вход. Попробуйте снова.',
   },
 } as const;
