@@ -791,9 +791,30 @@ jobs:
           fi
           echo "apksigner: $APKSIGNER"
           "$APKSIGNER" verify --print-certs "$APK" | tee apksigner.log
-          grep -qi "D1:85:69:34:0F:D2:F5:23:75:4D:69:32:55:82:AB:45:2E:DB:D6:72:1C:D0:69:5D:4A:11:FD:19:FE:1B:99:6A" apksigner.log \
-            || { echo "::error::APK подписан не нашим постоянным release-ключом" >&2; exit 1; }
-          echo "✓ подпись постоянным release-ключом подтверждена"
+          # apksigner печатает отпечаток строчными hex-буквами и без двоеточий:
+          # "certificate SHA-256 digest: d18569340fd2f523..." — сравниваем в
+          # нормализованном виде, чтобы не зависеть от формата версии.
+          EXPECTED_FP="d18569340fd2f523754d69325582ab452edbd6721cd0695d4a11fd19fe1b996a"
+          ACTUAL_FP="$(grep -i 'certificate SHA-256 digest' apksigner.log | head -1 \
+            | sed 's/.*digest: *//' | tr -d ': \r' | tr 'A-Z' 'a-z')"
+          if [[ "$ACTUAL_FP" != "$EXPECTED_FP" ]]; then
+            echo "::error::APK подписан не нашим постоянным release-ключом: $ACTUAL_FP" >&2
+            exit 1
+          fi
+          echo "✓ отпечаток постоянного release-ключа: $ACTUAL_FP"
+
+          # versionName обязан совпадать с тегом релиза: без
+          # OPENCHAMBER_ANDROID_VERSION_NAME build.gradle подставляет "1.0".
+          AAPT2="$(ls -1 "$SDK"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)"
+          VERSION="${{ needs.create-release.outputs.version }}"
+          if [[ -n "$AAPT2" ]]; then
+            "$AAPT2" dump badging "$APK" | head -1 | tee aapt2-badging.log
+            grep -q "versionName='${VERSION}'" aapt2-badging.log \
+              || { echo "::error::versionName в APK не совпадает с ${VERSION}" >&2; exit 1; }
+            echo "✓ versionName = ${VERSION}"
+          else
+            echo "::warning::aapt2 не найден — versionName не проверен"
+          fi
 
       - name: Rename release APK
         run: |
