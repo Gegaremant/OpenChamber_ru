@@ -48,5 +48,6 @@ export const pluginPanelI18n = {
     'contextRail.surface.plugin.listeningTooltip': 'Использует ваш микрофон',
     'contextPanel.plugin.toolDialog.description': 'The extension is showing the item from the tool card you clicked.',
     'chat.toolPart.cardOpenFailed': 'Couldn\'t open this in {name}.',
+    'contextPanel.plugin.tookKeyboard': 'Это расширение было закрыто, потому что оно пыталось взять то, что вы вводите.',
   },
 } as const;

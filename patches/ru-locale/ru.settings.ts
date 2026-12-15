@@ -3305,4 +3305,6 @@ export const settingsDict = {
   'settings.sourceControl.instance.insecureHttp.title': 'Подключиться по обычному HTTP?',
   'settings.sourceControl.instance.insecureHttp.message': '{origin} не зашифрован. Ваш токен и всё, что читается или отправляется в {provider}, передаются в открытом виде в вашей сети, где любой может их прочитать.\n\nРазрешайте это только для сервера в сети, которой вы доверяете. Публичный адрес никогда не допускается по HTTP.',
   'settings.sourceControl.instance.insecureHttp.action': 'Разрешить обычный HTTP',
+  'settings.machines.agents': 'Агенты могут использовать эту машину',
+  'settings.machines.agentsInfo': 'Агенты в этой OpenChamber могут запускать сессии и рабочие агенты там.',
 } as const;
