@@ -63,5 +63,10 @@ export const extensionPowersI18n = {
     'chat.guestLink.otherProject': '{name} не включён для этого проекта.',
     'settings.extensions.capability.providerAccounts': 'Переключение учётных записей провайдеров',
     'settings.extensions.capability.providerAccounts.detail': 'Список сохранённых учётных записей для всех подключённых провайдеров моделей; позволяет менять учётную запись, которую использует OpenChamber. Ключи и токены не передаются.',
+    'settings.extensions.capability.notify': 'Отправлять вам уведомления',
+    'settings.extensions.capability.notify.detail': 'Может отправлять уведомления на компьютер и телефон. Изначально выключено, пока вы не включите его в Настройках → Уведомления.',
+    'settings.notifications.extensions.title': 'Расширения',
+    'settings.notifications.extensions.info': 'Одобренные расширения, запрашивающие отправку уведомлений, начинают с выключенных. Включите каждое расширение, от которого хотите получать оповещения.',
+    'settings.notifications.extensions.toggleAria': 'Разрешить уведомления от {name}',
   },
 };

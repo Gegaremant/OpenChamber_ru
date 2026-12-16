@@ -31,5 +31,9 @@ export const machinesInWindowI18n = {
     'settings.machines.previewDomain': 'Домен предварительного просмотра',
     'settings.machines.previewDomainFormat': 'Введите отдельный HTTPS-домен без пути.',
     'contextPanel.browser.machinePreviewOnlyOnHub.hint': 'Откройте сессию в мобильном или настольном приложении, или в браузере на {hub}. Чтобы просматривать её здесь, задайте домен предварительного просмотра в Настройки → Машины на хабе.',
+    'machines.extension.chatAccess': 'Разрешить {extension} добавлять элементы и текст в чаты на {machine}, использовать её модели и запускать чаты там, в том числе в новом рабочем дереве?',
+    'sessions.sidebar.header.displayMode.showOtherMachines': 'Показывать другие машины',
+    'sessions.sidebar.header.displayMode.splitByComputer': 'Разделять по машинам',
+    'contextPanel.plugin.machineLinkRefused': 'OpenChamber открывает только публичные сайты для расширения на другой машине.',
   },
 };

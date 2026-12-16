@@ -49,5 +49,9 @@ export const pluginPanelI18n = {
     'contextPanel.plugin.toolDialog.description': 'The extension is showing the item from the tool card you clicked.',
     'chat.toolPart.cardOpenFailed': 'Couldn\'t open this in {name}.',
     'contextPanel.plugin.tookKeyboard': 'Это расширение было закрыто, потому что оно пыталось взять то, что вы вводите.',
+    'guestPage.unsaved.title': 'Покинуть с несохранёнными изменениями?',
+    'guestPage.unsaved.description': '{name} имеет несохранённые изменения. Покидая эту страницу, они будут удалены.',
+    'guestPage.unsaved.stay': 'Остаться',
+    'guestPage.unsaved.leave': 'Выход',
   },
 } as const;

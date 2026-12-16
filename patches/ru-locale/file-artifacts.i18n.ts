@@ -89,5 +89,7 @@ export const fileArtifactsI18n = {
     'filesView.artifact.pdf.actualTitle': 'Показать страницу в реальном размере',
     'filesView.artifact.pdf.zoomOut': 'Уменьшить масштаб',
     'filesView.artifact.pdf.zoomIn': 'Увеличить масштаб',
+    'filesView.artifact.pdf.updated': 'Этот PDF изменился на диске. Перезагрузка откроет новую версию со страницы 1.',
+    'filesView.artifact.pdf.reload': 'Перезагрузить',
   },
 } as const;

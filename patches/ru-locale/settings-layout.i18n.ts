@@ -35,5 +35,6 @@ export const settingsLayoutI18n = {
     'settings.outboundProxy.invalid': 'Введите HTTP- или HTTPS-URL прокси без учётных данных и пути.',
     'settings.outboundProxy.loadFailed': 'Не удалось загрузить настройку прокси.',
     'settings.outboundProxy.saveFailed': 'Не удалось сохранить настройку прокси. Попробуйте снова.',
+    'settings.layout.chat.section.images': 'Изображения',
   },
 };

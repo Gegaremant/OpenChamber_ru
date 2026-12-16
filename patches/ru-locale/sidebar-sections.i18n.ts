@@ -99,5 +99,7 @@ export const sidebarSectionsI18n = {
     'sessions.sidebar.project.actions.showInExplorer': 'Показать в проводнике',
     'sessions.sidebar.project.actions.showInFileManager': 'Показать в файловом менеджере',
     'sessions.sidebar.sections.handle': '{name} раздел',
+    'sessions.sidebar.sections.conditionNot': 'Не',
+    'sessions.sidebar.sections.excludeCondition': 'Исключить {name}',
   },
 };
