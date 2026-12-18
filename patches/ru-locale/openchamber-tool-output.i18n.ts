@@ -163,5 +163,11 @@ export const openchamberToolOutputI18n = {
     'chat.toolPart.openchamber.wait.sources': 'Можно ждать',
     'chat.toolPart.openchamber.lead.digestItemClosed': '{id}: закрыто',
     'chat.toolPart.openchamber.lead.answeredRemoved': 'Отвечено, поэтому очередь покинули: {ids}',
+    'chat.script.actions': 'Actions',
+    'chat.script.arguments': 'Arguments',
+    'chat.script.result': 'Script result',
+    'chat.script.code': 'Script code',
+    'chat.script.unconfirmed': 'Sending was not confirmed.',
+    'chat.script.failed': 'Script failed',
   },
 };

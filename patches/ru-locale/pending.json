@@ -1,1 +1,68 @@
-{}
+{
+  "main": {
+    "sessions.sidebar.sessionDialogs.worktree.unpushedSubmodulesWarning": "Unpushed commits in {paths} will be lost.",
+    "voice.chat.mode": "Conversation",
+    "voice.chat.starting": "Starting…",
+    "voice.chat.speaking": "You’re speaking",
+    "voice.chat.reading": "Agent speaking",
+    "voice.chat.working": "Agent working",
+    "voice.chat.failed": "Voice failed. Try again.",
+    "voice.chat.paused": "Mic off",
+    "voice.chat.listening": "Listening · Auto-send",
+    "voice.chat.stop": "Stop agent",
+    "voice.chat.mute": "Mute",
+    "voice.chat.resume": "Resume",
+    "voice.chat.end": "End",
+    "voice.chat.switchHere": "Talk here"
+  },
+  "settings": {
+    "settings.providers.page.custom.discovery.mode": "Model list",
+    "settings.providers.page.custom.discovery.automatic": "Automatic",
+    "settings.providers.page.custom.discovery.manual": "Manual",
+    "settings.providers.page.custom.discovery.format": "List format",
+    "settings.providers.page.custom.discovery.autoInfo": "Automatic keeps the list up to date with the provider and keeps models you add by hand. Manual uses only the models you add.",
+    "settings.voice.page.stt.model.parakeetUkV3": "Parakeet Ukrainian v3",
+    "settings.voice.page.recognition": "Recognition",
+    "settings.voice.page.speech": "Speech",
+    "settings.voice.page.preferences": "Voice preferences",
+    "settings.voice.page.installed": "Installed",
+    "settings.voice.page.addLanguage": "Add language",
+    "settings.voice.page.otherLanguages": "Other languages",
+    "settings.voice.page.languages": "Languages",
+    "settings.voice.page.assistant": "Assistant voice",
+    "settings.voice.page.manage": "Models and providers",
+    "settings.voice.page.messages": "Message playback",
+    "settings.voice.page.byLanguage": "Voices by language",
+    "settings.voice.page.showButton": "Show a read-aloud button",
+    "settings.voice.page.conversationHint": "Tap the microphone in chat and choose {mode}. Replies are spoken even when automatic reading is off.",
+    "settings.voice.page.localTts.acceptLicense": "I agree to the Supertonic 3 license and its use restrictions.",
+    "settings.openchamber.visual.section.window": "Window",
+    "settings.openchamber.visual.field.windowTransparency": "Window transparency"
+  },
+  "module:openchamber-tool-output": {
+    "chat.script.actions": "Actions",
+    "chat.script.arguments": "Arguments",
+    "chat.script.result": "Script result",
+    "chat.script.code": "Script code",
+    "chat.script.unconfirmed": "Sending was not confirmed.",
+    "chat.script.failed": "Script failed"
+  },
+  "module:opencode-voice": {
+    "settings.voice.page.provider.opencode": "OpenCode",
+    "settings.voice.opencode.ttsTooltip": "Speech models of the providers you connected in OpenCode, billed by them. No key to enter again.",
+    "settings.voice.opencode.sttTooltip": "Transcription models of the providers you connected in OpenCode, billed by them. Your audio goes to the model's provider.",
+    "settings.voice.opencode.external": "OpenCode voice requires an OpenCode server started by OpenChamber. Choose another source on this server.",
+    "settings.voice.opencode.voiceInfo": "A voice name or ID the model's provider knows. Some providers, such as ElevenLabs, always need one.",
+    "settings.voice.opencode.defaultVoice": "Model's default voice",
+    "settings.voice.opencode.previewLine": "This is how OpenChamber will read replies to you.",
+    "settings.voice.opencode.noSpeechModels": "None of your providers has a speech model. Connect one in Settings → Providers.",
+    "settings.voice.opencode.noTranscriptionModels": "None of your providers has a transcription model. Connect one in Settings → Providers.",
+    "settings.voice.opencode.unsupported": "Needs OpenCode 2.6 or newer and a current OpenChamber on this server. Update them, or pick another source.",
+    "settings.voice.opencode.enterprise": "Off in enterprise mode: speech and dictation stay on this machine. Pick a local source.",
+    "chat.messageBody.tts.readFailed": "Couldn't read the text aloud"
+  },
+  "module:session-menu-hints": {
+    "sessions.sidebar.session.menu.openInNewTabTarget": "New tab",
+    "sessions.sidebar.session.menuHint.openInNewTab": "Open this chat in a tab of its own that stays open when you pick another chat."
+  }
+}
