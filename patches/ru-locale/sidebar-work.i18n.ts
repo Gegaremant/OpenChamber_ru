@@ -31,5 +31,8 @@ export const sidebarWorkI18n = {
     'sessions.sidebar.bulkActions.failedMarkDoneSingle': 'Не удалось отметить сессию завершённой ({count})',
     'sessions.sidebar.bulkActions.failedMarkDonePlural': 'Не удалось отметить завершёнными сессии ({count})',
     'sessions.sidebar.header.displayMode.pinnedInWork': 'Закреплённые могут быть в работе',
+    'sessions.sidebar.header.displayMode.groupWorktreeSessions': 'Группировать сессии в worktrees',
+    'sessions.sidebar.work.menu.pinWorktreeTo': 'Прикрепить worktree',
+    'sessions.sidebar.work.menu.unpinWorktree': 'Открепить worktree',
   },
 };

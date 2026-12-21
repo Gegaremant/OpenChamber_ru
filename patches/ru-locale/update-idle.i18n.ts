@@ -10,5 +10,6 @@ export const updateIdleI18n = {
     'settings.openchamber.about.field.autoUpdate': 'Автоматические обновления',
     'settings.openchamber.about.field.autoUpdateDescription': 'Скачивать обновления в фоне и устанавливать при выходе.',
     'settings.openchamber.about.toast.autoUpdateNotSaved': 'Не удалось сохранить настройку автоматических обновлений.',
+    'updateDialog.actions.installNow': 'Обновить сейчас',
   },
 };

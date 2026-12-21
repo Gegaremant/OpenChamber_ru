@@ -138,5 +138,6 @@ export const leadI18n = {
     'lead.results': 'Результаты',
     'lead.stale': 'Некоторые обновления недоступны.',
     'lead.pool': 'Пул',
+    'sessions.leadAppearance.pack': 'Набор иконок',
   },
 };

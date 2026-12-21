@@ -39,5 +39,10 @@ export const secretRequestI18n = {
     'chat.secretForget.keep': 'Сохранить их',
     'chat.secretForget.failed': 'Сохранённые секреты не были забыты',
     'chat.secretRequest.onMachine': 'Ответьте на эту карточку в окне OpenChamber на машине, где запущена эта сессия.',
+    'chat.secretRequest.machineNeedsUpdate': 'Обновите OpenChamber на {machine}, чтобы ответить на эту карточку отсюда.',
+    'chat.secretRequest.privacyOnMachine': 'Переходит зашифрованно к {machine} и остаётся вне чата, в файле, который ваши агенты там могут прочитать в течение 24 часов.',
+    'chat.secretRun.privacyOnMachine': 'Переходит зашифрованно к {machine}, только к этой команде, никогда не в чат или в файл.',
+    'chat.secretRun.storedWarningOnMachine': 'Сохранённое значение хранится в файле без шифрования на {machine}. Любая программа, запущенная от вашего пользователя там, может его прочитать.',
+    'chat.secretForget.titleOnMachine': 'Забыть сохранённые секреты на {machine}?',
   },
 };

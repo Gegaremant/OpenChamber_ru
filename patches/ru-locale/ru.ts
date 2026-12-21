@@ -4598,4 +4598,11 @@ export const dict: Record<I18nKey, string> = {
   'voice.chat.resume': 'Продолжить',
   'voice.chat.end': 'Завершить',
   'voice.chat.switchHere': 'Говорить здесь',
+  'chat.message.context.jumpToUserMessage': 'Перейти к сообщению пользователя',
+  'sessions.scheduledTasks.editor.chatsCatalogFailed': 'Не удалось загрузить модели и агенты для Chats.',
+  'sessions.scheduledTasks.editor.projectRemoved': 'Этот проект был удалён, поэтому его модели и агенты не могут быть загружены.',
+  'gitView.list.title': 'Список',
+  'walkthrough.blocked.trustRequired.title': 'Требуется доверие к папке',
+  'walkthrough.blocked.trustRequired.description': 'OpenChamber не может читать модели в {directory}, пока вы не доверяете её конфигурацию. Доверите папку, затем проверьте снова.',
+  'sessions.scheduledTasks.editor.checkOnChange.label': 'Пропустить, если вывод не изменился с последнего отправленного запроса',
 };

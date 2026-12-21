@@ -148,5 +148,7 @@ export const routingI18n = {
     'settings.classification.custom.format.info': 'System One — это API TypeSafe. Decisions — это формат /v1/decisions, используемый OpenAI и Vercel AI Gateway.',
     'settings.classification.custom.format.systemone': 'System One',
     'settings.classification.custom.format.decisions': 'Decisions',
+    'settings.classification.gemini.model.label': 'Модель принятия решений Gemini',
+    'settings.classification.gemini.model.description': 'Также изменяет модель, используемую системой безопасности при выборе Gemini.',
   },
 } as const;

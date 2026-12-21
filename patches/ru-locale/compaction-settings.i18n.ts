@@ -14,5 +14,9 @@ export const compactionSettingsI18n = {
     'settings.openchamber.defaults.compaction.tokens': '{count} токенов',
     'settings.openchamber.defaults.compaction.background': 'Сжимать в фоне',
     'settings.openchamber.defaults.compaction.backgroundInfo': 'Experimental OpenCode feature. As a session nears compaction, OpenCode writes the summary ahead of time and swaps it in when compaction is due, so the session doesn\'t pause for it. A summary that ends up unused still costs tokens. Sessions under about 64K tokens skip it.',
+    'settings.openchamber.defaults.compaction.bufferUsed': '{percent} использовано',
+    'settings.openchamber.defaults.compaction.bufferTokens': 'оставлено {count} токенов',
+    'settings.openchamber.defaults.compaction.bufferOther': 'Другое значение…',
+    'settings.openchamber.defaults.compaction.bufferInvalid': 'Введите число от 1 до 99',
   },
 };

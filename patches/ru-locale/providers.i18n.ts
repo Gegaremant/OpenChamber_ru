@@ -113,5 +113,6 @@ export const providersI18n = {
     'settings.providers.accounts.renew.needsSignIn': 'Срок входа истёк. Войдите снова.',
     'settings.providers.accounts.renew.unsupported': 'Этот вход нельзя обновить здесь.',
     'settings.providers.accounts.renew.failed': 'Не удалось проверить вход. Попробуйте снова.',
+    'settings.providers.accounts.claudeSignedOut': 'Не подключено к Claude Code. Выполните `claude auth login` в терминале.',
   },
 } as const;

@@ -201,5 +201,6 @@ export const extensionsSettingsI18n = {
     'settings.extensions.opencodePlugin.options.loadFailed': 'Не удалось загрузить параметры плагина.',
     'settings.extensions.opencodePlugin.options.saveFailed': 'Не удалось сохранить параметры плагина.',
     'settings.extensions.opencodePlugin.options.saveFailedReason': 'Не удалось сохранить параметры плагина: {reason}',
+    'settings.extensions.settings.loadFailed': 'Не удалось загрузить настройки расширения.',
   },
 } as const;
