@@ -139,5 +139,8 @@ export const leadI18n = {
     'lead.stale': 'Некоторые обновления недоступны.',
     'lead.pool': 'Пул',
     'sessions.leadAppearance.pack': 'Набор иконок',
+    'lead.completedDirections': 'Выполненные задачи',
+    'lead.shown': 'Показано: {count}',
+    'lead.role': 'Роль',
   },
 };

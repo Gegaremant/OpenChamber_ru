@@ -109,5 +109,6 @@ export const workflowsI18n = {
     'settings.openchamber.tools.field.leadCompactionSummary': 'OpenChamber shortens a long lead conversation once the lead has been idle past the provider cache. Turning this off stops only that; OpenCode still compacts a conversation that fills the context window.',
     'settings.openchamber.tools.field.leadCompactionAria': 'Shorten sleeping leads',
     'workflows.panel.agent.answerInSession': 'Open its session to answer',
+    'settings.openchamber.visual.section.leads': 'Лиды',
   },
 };

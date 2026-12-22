@@ -4605,4 +4605,6 @@ export const dict: Record<I18nKey, string> = {
   'walkthrough.blocked.trustRequired.title': 'Требуется доверие к папке',
   'walkthrough.blocked.trustRequired.description': 'OpenChamber не может читать модели в {directory}, пока вы не доверяете её конфигурацию. Доверите папку, затем проверьте снова.',
   'sessions.scheduledTasks.editor.checkOnChange.label': 'Пропустить, если вывод не изменился с последнего отправленного запроса',
+  'chat.modelControls.copyId': 'Скопировать ID модели',
+  'chat.modelControls.idCopied': 'ID модели скопирован',
 };

@@ -3360,4 +3360,5 @@ export const settingsDict = {
   'settings.openchamber.visual.field.chatLineHeight': 'Высота строки чата',
   'settings.openchamber.visual.field.chatLineHeightPercentageAria': 'Процент высоты строки чата',
   'settings.openchamber.visual.actions.resetChatLineHeightAria': 'Сбросить высоту строки чата',
+  'settings.openchamber.visual.field.leadModelApproval': 'Спросите перед выбором моделей в режиме Lead',
 } as const;

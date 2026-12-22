@@ -49,5 +49,12 @@ export const sharePagesI18n = {
     'chat.sharePage.waiting.openChat': 'Открыть чат',
     'chat.sharePage.waiting.sentAt': 'Отправлено в {time}',
     'chat.sharePage.waiting.sentOn': 'Отправлено {date}',
+    'chat.sharePage.status.dismissed': 'Истёк · Больше не ожидает',
+    'chat.sharePage.sourceUnavailable': 'Не удалось загрузить исходную страницу из чата.',
+    'chat.sharePage.viewer.recipients': 'Получатели',
+    'chat.sharePage.viewer.answers': 'Ответы',
+    'chat.sharePage.viewer.delivered': 'Ответ доставлен в чат',
+    'chat.sharePage.viewer.pending': 'Ответ ожидает доставки в чат',
+    'chat.sharePage.viewer.preview': 'Предпросмотр',
   },
 };
