@@ -1,7 +1,7 @@
 /** Русский блок для window-transparency-failure.i18n.ts — вставляется в свежий файл апстрима. */
 export const windowTransparencyFailureI18n = {
   ru: {
-    'windowTransparencyFailure.title': 'Window transparency was turned off',
-    'windowTransparencyFailure.description': 'OpenChamber did not open last time while it was on. You can turn it on again in Settings, Appearance.',
+    'windowTransparencyFailure.title': 'Прозрачность окна отключена',
+    'windowTransparencyFailure.description': 'В последний раз OpenChamber не открылся, когда прозрачность была включена. Вы можете включить ее снова в настройках, разделе Внешний вид.',
   },
 };

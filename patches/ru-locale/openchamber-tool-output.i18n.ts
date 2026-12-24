@@ -169,6 +169,6 @@ export const openchamberToolOutputI18n = {
     'chat.script.code': 'Код скрипта',
     'chat.script.unconfirmed': 'Отправка не была подтверждена.',
     'chat.script.failed': 'Скрипт завершился с ошибкой',
-    'chat.toolPart.openchamber.action.secretList': 'Listed saved secrets',
+    'chat.toolPart.openchamber.action.secretList': 'Список сохраненных секретов',
   },
 };

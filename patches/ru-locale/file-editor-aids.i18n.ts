@@ -10,9 +10,9 @@ export const fileEditorAidsI18n = {
     'filesView.toast.unencodableCharacter': 'В кодировке {encoding} файла нет символа "{character}".',
     'filesView.toast.unknownEncodingSave': 'Неизвестная кодировка текста. Файл не был сохранён.',
     'filesView.toast.encodingChanged': 'Кодировка файла изменилась на диске. Откройте его заново.',
-    'filesView.editor.blame.uncommitted': 'Uncommitted changes',
-    'filesView.editor.blame.openCommit': 'Open commit',
-    'filesView.editor.blame.openCommitFailed': 'Couldn\'t open this commit.',
-    'filesView.editor.blame.messageFailed': 'Couldn\'t load the rest of the message.',
+    'filesView.editor.blame.uncommitted': 'Неопубликованные изменения',
+    'filesView.editor.blame.openCommit': 'Открыть коммит',
+    'filesView.editor.blame.openCommitFailed': 'Открыть коммит не удалось.',
+    'filesView.editor.blame.messageFailed': 'Не удалось загрузить оставшуюся часть сообщения.',
   },
 };

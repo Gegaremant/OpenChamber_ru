@@ -13,6 +13,6 @@ export const openCodeVoiceI18n = {
     'settings.voice.opencode.unsupported': 'Требуется OpenCode 2.6 или новее и актуальная версия OpenChamber на этом сервере. Обновите их или выберите другой источник.',
     'settings.voice.opencode.enterprise': 'Отключено в корпоративном режиме: распознавание речи и диктовка остаются на этой машине. Выберите локальный источник.',
     'chat.messageBody.tts.readFailed': 'Не удалось прочитать текст вслух',
-    'settings.voice.opencode.unreadableResponse': 'OpenCode couldn\'t read the response from {model}. Try again, or pick another model in Settings → Voice.',
+    'settings.voice.opencode.unreadableResponse': 'OpenCode не удалось прочитать ответ от {model}. Попробуйте снова или выберите другую модель в Настройках → Голос.',
   },
 };
