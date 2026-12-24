@@ -36,5 +36,7 @@ export const settingsLayoutI18n = {
     'settings.outboundProxy.loadFailed': 'Не удалось загрузить настройку прокси.',
     'settings.outboundProxy.saveFailed': 'Не удалось сохранить настройку прокси. Попробуйте снова.',
     'settings.layout.chat.section.images': 'Изображения',
+    'settings.layout.general.panels.perFolder': 'Remember open side panels for each folder',
+    'settings.layout.general.panels.perFolderDescription': 'When off, the same panels stay open in every chat.',
   },
 };

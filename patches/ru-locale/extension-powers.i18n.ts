@@ -68,5 +68,11 @@ export const extensionPowersI18n = {
     'settings.notifications.extensions.title': 'Расширения',
     'settings.notifications.extensions.info': 'Одобренные расширения, запрашивающие отправку уведомлений, начинают с выключенных. Включите каждое расширение, от которого хотите получать оповещения.',
     'settings.notifications.extensions.toggleAria': 'Разрешить уведомления от {name}',
+    'contextPanel.plugin.blockPopover': 'Extension block',
+    'contextPanel.plugin.blockPopover.openLink': 'Open link',
+    'contextPanel.plugin.inlineWidget.actionFailed': 'The extension could not do that.',
+    'settings.extensions.capability.inlineWidgets': 'Show widgets in chat replies',
+    'settings.extensions.capability.inlineWidgets.detail': 'Links to the addresses shown draw as these widgets:',
+    'settings.extensions.capability.inlineWidgets.content': 'To draw a widget, its service receives what the agent wrote in it, links included.',
   },
 };

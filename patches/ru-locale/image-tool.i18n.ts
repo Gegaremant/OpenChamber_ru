@@ -14,5 +14,13 @@ export const imageToolI18n = {
     'settings.openchamber.tools.imageModel.unavailable': '{model} (недоступно)',
     'chat.image.download': 'Скачать изображение',
     'chat.image.downloadFailed': 'Не удалось сохранить изображение.',
+    'chat.video.generating': 'Generating a video',
+    'chat.video.completed': 'Video ready',
+    'chat.video.cancelled': 'Video generation stopped',
+    'chat.video.error': 'Video generation failed',
+    'chat.video.stopFailed': 'Could not stop video generation.',
+    'chat.video.media': 'Media',
+    'settings.openchamber.tools.videoModel.label': 'Video model',
+    'settings.openchamber.tools.videoModel.empty': 'No video models in your providers',
   },
 };

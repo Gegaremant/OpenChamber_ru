@@ -3361,4 +3361,13 @@ export const settingsDict = {
   'settings.openchamber.visual.field.chatLineHeightPercentageAria': 'Процент высоты строки чата',
   'settings.openchamber.visual.actions.resetChatLineHeightAria': 'Сбросить высоту строки чата',
   'settings.openchamber.visual.field.leadModelApproval': 'Спросите перед выбором моделей в режиме Lead',
+  'settings.remoteInstances.direct.removeTitle': 'Remove this connection?',
+  'settings.remoteInstances.direct.removeDescription': 'This desktop app forgets how to reach the server this way. Other connections to the same server stay.',
+  'settings.remoteInstances.direct.removeLastDescription': 'This is the last way this computer connects to the server. Removing it also unlinks the server from this computer. Sessions on the server stay there.',
+  'settings.openchamber.git.lineBlame': 'Show line blame',
+  'settings.openchamber.git.lineBlameAria': 'Show line blame',
+  'settings.openchamber.git.lineBlameInfo': 'Shows who last changed the line under the cursor in the file editor, and in which commit.',
+  'settings.notifications.androidSettings.label': 'Android notification settings',
+  'settings.notifications.androidSettings.openFailed': 'Failed to open Android notification settings',
+  'settings.voice.page.openaiShutdown': 'OpenAI shuts down the speech model behind this choice on January 6, 2027. Local and Browser don\'t use that model, and with OpenCode and Custom you choose the model.',
 } as const;

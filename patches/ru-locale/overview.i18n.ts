@@ -73,5 +73,8 @@ export const overviewI18n = {
     'overview.toast.unknown': 'Не удалось проверить, работает ли агент в {name}, поэтому оно оставлено как есть',
     'overview.toast.removeFailed': 'Не удалось очистить {name}',
     'overview.activity.image': 'генерация изображения',
+    'overview.reason.waitingOnYou': 'seems to wait for you',
+    'overview.row.questions': '{count} questions',
+    'overview.toast.answerGone': 'Already answered or no longer there',
   },
 };

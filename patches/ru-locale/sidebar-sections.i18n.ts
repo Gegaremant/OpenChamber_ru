@@ -101,5 +101,6 @@ export const sidebarSectionsI18n = {
     'sessions.sidebar.sections.handle': '{name} раздел',
     'sessions.sidebar.sections.conditionNot': 'Не',
     'sessions.sidebar.sections.excludeCondition': 'Исключить {name}',
+    'sessions.sidebar.sections.state.waitingOnYou': 'Waiting on you',
   },
 };

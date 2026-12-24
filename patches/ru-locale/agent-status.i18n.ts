@@ -85,5 +85,6 @@ export const agentStatusI18n = {
     'chat.agentStatus.actions': 'проверка действий проекта',
     'chat.agentStatus.actions.run': 'запуск действия проекта',
     'chat.agentStatus.actions.stop': 'остановка действия проекта',
+    'chat.agentStatus.secretList': 'checking saved secrets',
   },
 };

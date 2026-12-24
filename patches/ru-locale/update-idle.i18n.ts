@@ -19,5 +19,7 @@ export const updateIdleI18n = {
     'updateDialog.waiting': 'Ожидание простоя',
     'updateDialog.restart': 'Перезапустить сейчас',
     'updateDialog.cancelRestart': 'Отменить запланированный перезапуск',
+    'updateDialog.error.missingConfig': 'This build is missing app-update.yml. Rebuild or reinstall OpenChamber to enable updates.',
+    'updateDialog.error.download': 'Couldn’t download the update.',
   },
 };

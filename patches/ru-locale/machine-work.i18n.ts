@@ -94,5 +94,13 @@ export const machineWorkI18n = {
     'machineWork.move.detached': 'Сессия запущена на коммите, которого нет в удалённом репозитории. Сначала отправьте его из ветки.',
     'machineWork.move.submit': 'Переместить',
     'machineWork.moved.text': 'Эта сессия перемещена на {machine}',
+    'machineWork.move.destination': 'Destination',
+    'machineWork.move.destinationExisting': 'Existing checkout',
+    'machineWork.move.destinationWorktree': 'New worktree',
+    'machineWork.move.destinationWorktreeHint': 'Creates a new branch in a separate worktree and leaves the existing checkout untouched.',
+    'machineWork.move.holderDirty': '{branch} has uncommitted changes at {directory}.',
+    'machineWork.move.holderDiverged': '{branch} at {directory} has diverged from this commit.',
+    'machineWork.move.branchDiverged': '{branch} on {machine} has diverged from this commit.',
+    'machineWork.move.branchClash': '{branch} conflicts with another branch name on {machine}.',
   },
 };
